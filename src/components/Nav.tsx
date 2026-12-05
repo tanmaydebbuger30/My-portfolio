@@ -1,0 +1,36 @@
+// Nav.tsx: the top bar. Your name on the left, section links and résumé on the right.
+import { profile } from "../data/content";
+import "./Nav.css";
+
+// The section links. Each href "#work" jumps to the element with id="work".
+const links = [
+  { label: "Work", href: "#work" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+
+export default function Nav() {
+  return (
+    <header className="nav">
+      <div className="container nav__inner">
+        <a href="#top" className="nav__name">
+          {profile.name}
+        </a>
+
+        <nav className="nav__links" aria-label="Main">
+          {/* .map() loops over the array and returns one <a> per link.
+              "key" lets React track each item; it must be unique. */}
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+          <a href={profile.resumeUrl} className="nav__resume" download>
+            Résumé ↓
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}

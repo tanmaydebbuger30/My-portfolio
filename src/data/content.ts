@@ -36,8 +36,8 @@ export type Job = {
 export const profile = {
   name: "Tanmay Pendharkar",
   eyebrow: "Applied AI · Forward Deployed",
-  headline: "I build AI systems for real customers,",
-  subheadline: "from the first requirements call to deployment.",
+  headline: "I am a Tech guy who Build, Scale and Sell AI systems.",
+subheadline: "Applied AI engineer working with real customers, from the first requirements call to deployment.",
   location: "{location}",
   email: "{email}",
   github: "https://github.com/tanmaydebbuger30",
@@ -48,7 +48,7 @@ export const profile = {
 
 // Stat chips under the hero. Keep them defensible.
 export const heroStats: string[] = [
-  "{N}+ yrs data & AI",
+  "3+ yrs data & AI",
   "50+ client accounts",
   "Agents · RAG · Evals",
 ];

@@ -1,0 +1,83 @@
+/* Hero.css */
+.hero {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+  
+  .hero__headline {
+    font-size: var(--text-hero);
+    margin-top: var(--space-2);
+    max-width: 18ch;           /* "ch" = width of one character: keeps lines short */
+  }
+  
+  .hero__sub {
+    color: var(--muted);
+  }
+  
+  /* ---------- Stat chips ---------- */
+  .hero__stats {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    display: flex;
+    flex-wrap: wrap;           /* chips drop to a new row on small screens */
+    gap: var(--space-1);
+  }
+  
+  .hero__stats li {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    border: 1px solid var(--rule);
+    border-radius: 999px;      /* fully rounded "pill" */
+    padding: 6px 12px;
+  }
+  
+  /* ---------- Buttons (reused in other sections later) ---------- */
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    font-weight: 500;
+    transition: transform 150ms ease;
+  }
+  
+  .btn:hover {
+    transform: translateY(-2px);
+    color: var(--ink);
+  }
+  
+  .btn--primary {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  
+  .btn--primary:hover {
+    color: var(--paper);
+  }
+  
+  /* ---------- "Now" line ---------- */
+  .hero__now {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  
+  .hero__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+  }

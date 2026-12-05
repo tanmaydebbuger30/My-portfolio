@@ -1,0 +1,50 @@
+/* Nav.css */
+.nav {
+    position: sticky;          /* stays at the top while scrolling */
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  
+  .nav__name {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  
+  .nav__links a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  
+  .nav__links a:hover {
+    color: var(--ink);
+  }
+  
+  .nav__resume {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    color: var(--ink) !important;
+  }
+  
+  /* On phones, hide the section links and keep only the résumé button */
+  @media (max-width: 640px) {
+    .nav__links a:not(.nav__resume) {
+      display: none;
+    }
+  }

@@ -64,3 +64,13 @@ a:hover {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* Smooth scroll when clicking nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Stop the sticky nav from covering a section's title after a jump */
+section {
+  scroll-margin-top: 80px;
+}

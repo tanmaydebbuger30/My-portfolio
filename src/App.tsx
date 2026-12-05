@@ -1,17 +1,21 @@
-// // App.tsx: for now, a quick test that the fonts, colors and content file work.
-// Next step, this gets replaced with the real Hero component.
+// App.tsx: assembles the homepage, one section after another.
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import SelectedWork from "./components/SelectedWork";
 
-import {profile} from  "./data/content";
-
-function App(){
+function App() {
   return (
-    <main className = "container" style = {{paddingTop : "6rem"}}>
-      <p className = "eyebrow"> {profile.eyebrow}</p>
-      <h1 style={{fontSize: "var(--text-hero"}}>{profile.headline}</h1>
-      <p style={{ color: "var(--muted)" }}>{profile.subheadline}</p>
-
-    </main>
+    <>
+      {/* <> </> is a "fragment": it groups elements without adding an extra div */}
+      <Nav />
+      <main>
+        <Hero />
+        {/* Next steps add: Diagram, SelectedWork, HowIWork, Capabilities,
+            Certifications, About, Contact */}
+        <SelectedWork />
+      </main>
+    </>
   );
-
 }
+
 export default App;

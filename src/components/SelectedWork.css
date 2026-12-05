@@ -1,0 +1,108 @@
+/* SelectedWork.css */
+.work {
+    padding-bottom: var(--space-12);
+  }
+  
+  .work__title {
+    font-size: var(--text-xl);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-6);
+  }
+  
+  .work__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  
+  /* Each project row has 3 columns: number | content | status badge */
+  .work__item {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  
+  .work__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    padding-top: 4px;
+  }
+  
+  .work__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  
+  .work__name {
+    font-size: var(--text-lg);
+  }
+  
+  .work__type {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  
+  .work__summary {
+    margin: var(--space-1) 0 0;
+    max-width: 60ch;
+  }
+  
+  .work__metric {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  
+  .work__links {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  
+  .work__links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  
+  /* ---------- Status badges ---------- */
+  .badge {
+    align-self: start;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  
+  .badge--live {
+    color: var(--live);
+    border-color: var(--live);
+  }
+  
+  .badge--confidential {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  
+  /* Phones: the badge moves under the text instead of sitting on the right */
+  @media (max-width: 640px) {
+    .work__item {
+      grid-template-columns: 32px 1fr;
+    }
+    .badge {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
