@@ -39,11 +39,16 @@ export const profile = {
   headline: "I am a Tech guy who Build, Scale and Sell AI systems.",
 subheadline: "Applied AI engineer working with real customers, from the first requirements call to deployment.",
   location: "{location}",
-  email: "{email}",
+  email: "tpendharkar1@gmail.com",
   github: "https://github.com/tanmaydebbuger30",
   linkedin: "https://www.linkedin.com/in/tanmaypendharkar",
   resumeUrl: "/resume.pdf",
   now: "{one line: what you're building right now}",
+  bio: [
+    "I started in client analytics at GIBF Associates, building Redshift pipelines for 50+ financial-services clients and leading a team of four interns.",
+    "At Worldient I built LangGraph agents with CI/CD and evaluation harnesses. At Ardent Privacy I worked with enterprise clients on data discovery and compliance, gathering requirements and supporting their deployments.",
+    "Today I build agents, retrieval systems and evals, and I care most about the part where they meet real customers.",
+  ],
 };
 
 // Stat chips under the hero. Keep them defensible.
@@ -89,7 +94,7 @@ export const projects: Project[] = [
     id: "frontline",
     title: "Frontline",
     typeLabel: "agent + evals",
-    status: "Prototype",
+    status: "POC",
     summary: "Support agent tested with LLM-as-judge, human review and Langfuse tracing.",
     metric: "{not yet measured}",
     links: [],
@@ -149,7 +154,7 @@ export const certifications: Certification[] = [
 
 // ---------- 06 ABOUT: experience + key facts ----------
 export const experience: Job[] = [
-  { company: "UST", role: "{title}", dates: "2026 – Present" },
+  { company: "NAN Technology", role: "QA/ QC Analyst", dates: "2026 – Present" },
   { company: "Ardent Privacy", role: "Forward Deployed Engineer", dates: "Jun 2025 – Nov 2026" },
   { company: "Worldient LLC", role: "Agentic AI Engineer Intern", dates: "Jun 2025 – Nov 2025" },
   { company: "GIBF Associates", role: "Senior Data Analyst", dates: "Dec 2022 – Jul 2024" },

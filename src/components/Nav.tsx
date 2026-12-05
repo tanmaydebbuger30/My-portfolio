@@ -27,7 +27,7 @@ export default function Nav() {
             </a>
           ))}
           <a href={profile.resumeUrl} className="nav__resume" download>
-            Résumé ↓
+            Resume ↓
           </a>
         </nav>
       </div>
