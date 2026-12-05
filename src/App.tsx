@@ -2,6 +2,7 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import SelectedWork from "./components/SelectedWork";
+import HowIWork from "./components/HowIWork";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         {/* Next steps add: Diagram, SelectedWork, HowIWork, Capabilities,
             Certifications, About, Contact */}
         <SelectedWork />
+        <HowIWork />
       </main>
     </>
   );

@@ -33,6 +33,13 @@
     --space-4: 2rem;     /* 32px */
     --space-6: 3rem;     /* 48px */
     --space-12: 6rem;    /* 96px: gap between sections */
+
+      /* ---------- How I Work: one color per step ---------- */
+  --step-1: #c2410c; /* orange: Discover */
+  --step-2: #2563eb; /* blue:   Build */
+  --step-3: #15803d; /* green:  Deploy */
+  --step-4: #7c3aed; /* purple: Explain */
+  --step-5: #db2777; /* pink:   Support */
   
     /* ---------- Layout ---------- */
     --max-width: 1080px;
@@ -51,5 +58,11 @@
       --rule: #2a2b2f;
       --accent: #f97316; /* brighter, so it stays readable on dark */
       --live: #4ade80;
+
+      --step-1: #f97316;
+      --step-2: #60a5fa;
+      --step-3: #4ade80;
+      --step-4: #a78bfa;
+      --step-5: #f472b6;
     }
   }

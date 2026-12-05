@@ -1,0 +1,57 @@
+/* HowIWork.css */
+.how {
+    padding-bottom: var(--space-12);
+  }
+  
+  .how__title {
+    font-size: var(--text-xl);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-6);
+  }
+  
+  /* auto-fit: as many columns as fit, each at least 180px wide.
+     5 across on a wide screen, then 3, 2 or 1 as the window shrinks.
+     No media queries needed. */
+  .how__steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-3);
+  }
+  
+  .how__step {
+    border-top: 3px solid var(--rule);
+    padding-top: var(--space-2);
+  }
+  
+  /* nth-child(n) picks the nth step. Each gets its own color. */
+  .how__step:nth-child(1) { border-top-color: var(--step-1); }
+  .how__step:nth-child(2) { border-top-color: var(--step-2); }
+  .how__step:nth-child(3) { border-top-color: var(--step-3); }
+  .how__step:nth-child(4) { border-top-color: var(--step-4); }
+  .how__step:nth-child(5) { border-top-color: var(--step-5); }
+  
+  /* The step number takes the same color as its line */
+  .how__step:nth-child(1) .how__num { color: var(--step-1); }
+  .how__step:nth-child(2) .how__num { color: var(--step-2); }
+  .how__step:nth-child(3) .how__num { color: var(--step-3); }
+  .how__step:nth-child(4) .how__num { color: var(--step-4); }
+  .how__step:nth-child(5) .how__num { color: var(--step-5); }
+  
+  .how__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  
+  .how__name {
+    font-size: var(--text-lg);
+    margin-top: var(--space-1);
+  }
+  
+  .how__detail {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }

@@ -59,7 +59,7 @@ export const projects: Project[] = [
     id: "lexitalk",
     title: "LexiTalk",
     typeLabel: "multilingual RAG agent",
-    status: "Prototype", // change to "Live" once the public deploy is up
+    status: "Under Maintance", // change to "Live" once the public deploy is up
     summary:
       "Explains changes in US law to non-English speakers, answering in their own language by voice or text.",
     metric: "{e.g. hallucination reduction + how it was measured}",
@@ -112,6 +112,7 @@ export const workSteps = [
   { step: "Build", detail: "Agents, retrieval and evals" },
   { step: "Deploy", detail: "Supported rollouts in client environments" },
   { step: "Explain", detail: "Demos and walkthroughs for stakeholders" },
+  { step: "Post Deployment", detail: "Monitoring, fixes and help after launch" },
 ];
 
 // ---------- 03 CAPABILITIES (each points at the project that proves it) ----------
