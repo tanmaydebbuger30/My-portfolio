@@ -1,0 +1,55 @@
+/* tokens.css
+   Every color, font and spacing value is defined ONCE here as a variable.
+   Components use the names (var(--ink)), never raw hex codes.
+   To restyle the whole site later, you edit only this file. */
+
+   :root {
+    /* ---------- Colors: light theme (default) ---------- */
+    --paper: #faf8f5;        /* page background */
+    --surface: #ffffff;      /* cards */
+    --ink: #1c1b1a;          /* main text */
+    --muted: #6b6760;        /* secondary text */
+    --rule: #e6e1da;         /* borders and dividers */
+    --accent: #c2410c;       /* the ONE accent color: links, highlights */
+    --live: #2f6f4e;         /* "Live" status badge */
+  
+    /* ---------- Fonts ---------- */
+    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  
+    /* ---------- Type scale ---------- */
+    --text-xs: 0.75rem;   /* 12px: mono labels */
+    --text-sm: 0.875rem;  /* 14px */
+    --text-base: 1rem;    /* 16px: body */
+    --text-lg: 1.25rem;   /* 20px */
+    --text-xl: 2.5rem;    /* 40px: section titles */
+    --text-hero: clamp(2.5rem, 6vw, 4rem); /* shrinks on phones, max 64px */
+  
+    /* ---------- Spacing (8px grid) ---------- */
+    --space-1: 0.5rem;   /* 8px */
+    --space-2: 1rem;     /* 16px */
+    --space-3: 1.5rem;   /* 24px */
+    --space-4: 2rem;     /* 32px */
+    --space-6: 3rem;     /* 48px */
+    --space-12: 6rem;    /* 96px: gap between sections */
+  
+    /* ---------- Layout ---------- */
+    --max-width: 1080px;
+    --radius: 8px;
+  }
+  
+  /* ---------- Dark theme ----------
+     Used automatically when the visitor's computer is set to dark mode.
+     (We'll add a manual toggle button later.) */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1012;
+      --surface: #17181b;
+      --ink: #e8e6e3;
+      --muted: #9a958e;
+      --rule: #2a2b2f;
+      --accent: #f97316; /* brighter, so it stays readable on dark */
+      --live: #4ade80;
+    }
+  }
