@@ -1,0 +1,67 @@
+/* Certifications.css */
+.certs {
+    padding-bottom: var(--space-12);
+  }
+  
+  .certs__title {
+    font-size: var(--text-xl);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-6);
+  }
+  
+  .certs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  
+  /* 3 columns: issuer | name | date + verify */
+  .certs__item {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  
+  .certs__issuer {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 4px;
+  }
+  
+  .certs__name {
+    margin: 0;
+    font-weight: 500;
+  }
+  
+  .certs__applied {
+    margin: 4px 0 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  
+  .certs__meta {
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  
+  .certs__meta a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  
+  /* Phones: stack everything */
+  @media (max-width: 640px) {
+    .certs__item {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }

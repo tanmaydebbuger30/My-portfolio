@@ -3,6 +3,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import SelectedWork from "./components/SelectedWork";
 import HowIWork from "./components/HowIWork";
+import Certifications from "./components/certification";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
             Certifications, About, Contact */}
         <SelectedWork />
         <HowIWork />
+        <Certifications />
       </main>
     </>
   );
