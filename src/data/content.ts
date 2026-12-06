@@ -6,7 +6,13 @@
 // A "type" describes the shape of an object. TypeScript will warn you
 // if you forget a field or misspell one.
 
-export type Status = "Live" | "Prototype" | "Confidential" | "Client engagement";
+export type Status =
+  | "Live"
+  | "Prototype"
+  | "POC"
+  | "Under Maintenance"
+  | "Confidential"
+  | "Client engagement";
 
 export type Project = {
   id: string;            // short slug used in URLs later, e.g. "lexitalk"
@@ -64,7 +70,7 @@ export const projects: Project[] = [
     id: "lexitalk",
     title: "LexiTalk",
     typeLabel: "multilingual RAG agent",
-    status: "Under Maintance", // change to "Live" once the public deploy is up
+    status: "Under Maintenance", // change to "Live" once the public deploy is up
     summary:
       "Explains changes in US law to non-English speakers, answering in their own language by voice or text.",
     metric: "{e.g. hallucination reduction + how it was measured}",
