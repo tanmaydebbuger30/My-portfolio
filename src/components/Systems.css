@@ -1,0 +1,153 @@
+/* Systems.css */
+.systems {
+    padding-bottom: var(--space-12);
+  }
+  
+  .systems__title {
+    font-size: var(--text-xl);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-6);
+  }
+  
+  /* ---------- Flagship card ---------- */
+  .flagship {
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: var(--space-4);
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+    margin-bottom: var(--space-3);
+  }
+  
+  .flagship__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .flagship__top .eyebrow {
+    margin: 0;
+  }
+  
+  .flagship__name {
+    font-size: var(--text-xl);
+    margin-top: var(--space-2);
+  }
+  
+  .flagship__summary {
+    font-size: var(--text-lg);
+    margin: var(--space-2) 0 0;
+    max-width: 60ch;
+  }
+  
+  .flagship__metric {
+    color: var(--muted);
+    margin: var(--space-1) 0 0;
+  }
+  
+  .flagship__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  
+  /* ---------- Smaller cards: 2 columns, 1 on phones ---------- */
+  .systems__grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-3);
+  }
+  
+  .card {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: var(--space-3);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .card__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  
+  .card__name {
+    font-size: var(--text-lg);
+    margin-top: var(--space-2);
+  }
+  
+  .card__type {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 4px 0 0;
+  }
+  
+  .card__summary {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+  }
+  
+  .card__metric {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  
+  .card__links {
+    margin-top: auto;        /* pushes links to the bottom of the card */
+    padding-top: var(--space-2);
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  
+  .card__links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  
+  /* ---------- Status badges (moved here from SelectedWork.css) ---------- */
+  .badge {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  
+  .badge--live {
+    color: var(--live);
+    border-color: var(--live);
+  }
+  
+  .badge--confidential {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  
+  .badge--poc {
+    color: var(--step-2);
+    border-color: var(--step-2);
+  }
+  
+  .badge--under-maintenance {
+    color: var(--step-4);
+    border-color: var(--step-4);
+  }

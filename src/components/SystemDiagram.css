@@ -1,0 +1,182 @@
+/* SystemDiagram.css */
+.diagram {
+    padding-bottom: var(--space-12);
+  }
+  
+  .diagram__card {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: var(--space-4);
+    background: var(--surface);
+  }
+  
+  .diagram__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  
+  .diagram__header .eyebrow {
+    margin: 0;
+  }
+  
+  .diagram__link {
+    font-size: var(--text-sm);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  
+  /* ---------- The flow: 6 steps in a row ---------- */
+  .diagram__flow {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: stretch;
+  }
+  
+  .diagram__step {
+    flex: 1;                 /* every step takes an equal share of the width */
+    display: flex;
+    align-items: center;
+  }
+  
+  .diagram__node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+  }
+  
+  .diagram__node:hover {
+    border-color: var(--muted);
+  }
+  
+  /* The selected step: accent border + a faint accent tint */
+  .diagram__node.is-active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  }
+  
+  .diagram__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  
+  .diagram__node.is-active .diagram__num {
+    color: var(--accent);
+  }
+  
+  .diagram__label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  
+  .diagram__tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border: 1px dashed var(--muted);
+    border-radius: 999px;
+    padding: 1px 8px;
+    margin-left: 8px;
+  }
+  
+  .diagram__node .diagram__tag {
+    margin-left: 0;
+  }
+  
+  /* Connector line with an arrowhead, drawn in pure CSS */
+  .diagram__arrow {
+    position: relative;
+    width: 24px;
+    height: 1px;
+    background: var(--rule);
+    flex-shrink: 0;
+  }
+  
+  .diagram__arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    border-left: 6px solid var(--rule);
+    border-top: 3.5px solid transparent;
+    border-bottom: 3.5px solid transparent;
+  }
+  
+  /* ---------- Explanation panel ---------- */
+  .diagram__detail {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rule);
+    min-height: 88px;        /* stops the page jumping when text length changes */
+  }
+  
+  .diagram__detail-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+  
+  .diagram__detail-text {
+    margin: var(--space-1) 0 0;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  
+  /* ---------- Phones and tablets: vertical stepper ---------- */
+  @media (max-width: 760px) {
+    .diagram__card {
+      padding: var(--space-3);
+    }
+  
+    .diagram__flow {
+      flex-direction: column;
+    }
+  
+    .diagram__step {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .diagram__node {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-2);
+    }
+  
+    /* Arrow turns vertical and points down */
+    .diagram__arrow {
+      width: 1px;
+      height: 16px;
+      margin-left: 24px;
+    }
+  
+    .diagram__arrow::after {
+      right: auto;
+      top: auto;
+      bottom: 0;
+      left: -3px;
+      border-top: 6px solid var(--rule);
+      border-left: 3.5px solid transparent;
+      border-right: 3.5px solid transparent;
+      border-bottom: none;
+    }
+  }

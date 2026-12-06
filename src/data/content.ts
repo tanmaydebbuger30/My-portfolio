@@ -14,15 +14,18 @@ export type Status =
   | "Confidential"
   | "Client engagement";
 
-export type Project = {
-  id: string;            // short slug used in URLs later, e.g. "lexitalk"
-  title: string;
-  typeLabel: string;     // e.g. "multilingual RAG agent"
-  status: Status;        // the badge shown on the card
-  summary: string;       // one line, plain language
-  metric: string;        // one measured result, or "{not yet measured}"
-  links: { label: string; href: string }[]; // [] if none yet
-};
+  export type Project = {
+    id: string;            // short slug, also used for the case study URL
+    title: string;
+    typeLabel: string;     // e.g. "multilingual RAG agent"
+    status: Status;        // the badge shown on the card
+    summary: string;       // one line, plain language
+    metric: string;        // one measured result, or "{not yet measured}"
+    links: { label: string; href: string }[]; // [] if none yet
+    featured?: boolean;    // true = shown as the big flagship card
+    liveUrl?: string;      // public demo URL; the button appears once it starts with http
+    writeupUrl?: string;   // case study page; we'll set this in Step 12
+  };
 
 export type Certification = {
   issuer: string;
@@ -171,4 +174,58 @@ export const keyFacts = [
   { label: "Role", value: "{current title}" },
   { label: "Education", value: "MS Data Science, UMBC, 2026" },
   { label: "Focus", value: "Agents, RAG, evals" },
+];
+
+// ---------- LEXITALK SYSTEM DIAGRAM (hero) ----------
+export type PipelineNode = {
+  id: string;
+  label: string;     // short name shown in the box
+  title: string;     // heading shown when the step is selected
+  detail: string;    // one or two sentences of explanation
+  planned?: boolean; // true = not built yet, shows a "planned" tag
+};
+
+export const lexitalkPipeline: PipelineNode[] = [
+  {
+    id: "input",
+    label: "Ask",
+    title: "Voice or text question",
+    detail: "A user asks about a US law in more than 24 languages, by speaking or typing.",
+  },
+  {
+    id: "understand",
+    label: "Understand",
+    title: "Language detection and transcription",
+    detail:
+      "The system detects the language and turns speech into text, so every question follows the same path.",
+  },
+  {
+    id: "retrieve",
+    label: "Retrieve",
+    title: "Legal retrieval (RAG)",
+    detail:
+      "Finds the passages of US law that actually answer the question, so the answer is grounded in sources.",
+  },
+  {
+    id: "answer",
+    label: "Answer",
+    title: "Grounded legal QA",
+    detail:
+      "A LegalBERT model fine-tuned with LoRA on about 2,500 labelled legal passages drafts the answer from the retrieved text.",
+  },
+  {
+    id: "evaluate",
+    label: "Evaluate",
+    title: "Evals and review",
+    detail:
+      "LLM-as-judge scoring against a question set, with human review and Langfuse tracing.",
+    planned: true,
+  },
+  {
+    id: "respond",
+    label: "Respond",
+    title: "Answer in the user's language",
+    detail:
+      "Voice questions get audio plus text back; typed questions get text. An English toggle is always one tap away.",
+  },
 ];
