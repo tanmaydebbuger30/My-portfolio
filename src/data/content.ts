@@ -14,17 +14,26 @@ export type Status =
   | "Confidential"
   | "Client engagement";
 
+  export type Highlight = {
+    label: string;  // bold line, e.g. "Real-time"
+    sub: string;    // small muted line, e.g. "Mid-call notes"
+  };
+  
   export type Project = {
-    id: string;            // short slug, also used for the case study URL
+    id: string;
+    category: string;          // accent label above the title, e.g. "Retrieval · RAG"
     title: string;
-    typeLabel: string;     // e.g. "multilingual RAG agent"
-    status: Status;        // the badge shown on the card
-    summary: string;       // one line, plain language
-    metric: string;        // one measured result, or "{not yet measured}"
-    links: { label: string; href: string }[]; // [] if none yet
-    featured?: boolean;    // true = shown as the big flagship card
-    liveUrl?: string;      // public demo URL; the button appears once it starts with http
-    writeupUrl?: string;   // case study page; we'll set this in Step 12
+    tags: string[];            // tech pills: only tools you actually used
+    summary: string;           // the 2-3 line description in the middle column
+    highlights: Highlight[];   // 2 highlights; status is added as the last one automatically
+    status: Status;
+    statusNote: string;        // small line under the status, e.g. "Governed rollout"
+    featured?: boolean;        // true = tinted flagship row with buttons
+    liveUrl?: string;          // "Open the live demo" button appears once it starts with http
+    writeupUrl?: string;       // case study page (Step 12)
+    links: { label: string; href: string }[];
+    demoDescription?: string; // longer text for the showcase card
+    screenshot?: string;      // e.g. "/demos/complianceguard.png"
   };
 
 export type Certification = {
@@ -68,54 +77,85 @@ export const heroStats: string[] = [
 ];
 
 // ---------- 01 SELECTED WORK ----------
+// ---------- 01 SYSTEMS ----------
 export const projects: Project[] = [
   {
+    id: "complianceguard",
+    category: "Retrieval · RAG",
+    title: "ComplianceGuard AI",
+    tags: ["{LLM}", "{vector store}", "{framework}", "Python"],
+    summary: "{2-3 lines: who it helps, what it answers, and how it stays grounded in the source documents}",
+    highlights: [
+      { label: "Compliance", sub: "{which regulations or documents}" },
+      { label: "{highlight}", sub: "{detail}" },
+    ],
+    status: "Live",
+    statusNote: "Publicly deployed",
+    featured: true,
+    liveUrl: "{live URL}",
+    links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/Rag_agent" }],
+    demoDescription:
+    "{3-4 lines: what you can do in the demo, e.g. 'Ask a compliance question and watch it retrieve the relevant policy passages and answer with citations.' Then the stack in plain words.}",
+    screenshot: "/demo/complianceguard.jpg",
+  },
+  {
     id: "lexitalk",
+    category: "Multilingual RAG · Voice",
     title: "LexiTalk",
-    typeLabel: "multilingual RAG agent",
-    status: "Under Maintenance", // change to "Live" once the public deploy is up
+    tags: ["LegalBERT", "LoRA", "RAG", "TypeScript", "React"],
     summary:
-      "Explains changes in US law to non-English speakers, answering in their own language by voice or text.",
-    metric: "{e.g. hallucination reduction + how it was measured}",
+      "Explains changes in US law to non-English speakers, answering in their own language by voice or text, grounded in retrieved legal passages.",
+    highlights: [
+      { label: "Multilingual", sub: "24+ languages" },
+      { label: "Voice + text", sub: "Audio and text answers" },
+    ],
+    status: "Under Maintenance",
+    statusNote: "v2 rebuild in progress",
     links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/Lexis-Talk" }],
   },
   {
     id: "data-discovery",
-    title: "Enterprise data discovery",
-    typeLabel: "client engagement",
-    status: "Confidential",
-    // Honest wording: you SUPPORTED the environment setup, not owned it.
+    category: "Forward deployed · Data",
+    title: "Enterprise Data Discovery",
+    tags: ["ML classification", "AWS Glue", "Redshift"],
     summary:
-      "Gathered a bank client's requirements and supported setup of ML-based data discovery at Ardent Privacy.",
-    metric: "{outcome you can share}",
+      "Gathered a bank client's business requirements and supported the setup of ML-based metadata classification to find sensitive data at Ardent Privacy.",
+    highlights: [
+      { label: "Bank client", sub: "Requirements to rollout" },
+      { label: "Compliance", sub: "HIPAA · GDPR" },
+    ],
+    status: "Confidential",
+    statusNote: "Client work under NDA",
     links: [],
   },
   {
-    id: "complianceguard",
-    title: "ComplianceGuard AI",
-    typeLabel: "RAG agent",
-    status: "Live",
-    summary: "{one line: who it helps and what it answers}",
-    metric: "{metric}",
-    links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/Rag_agent" }],
-  },
-  {
     id: "frontline",
+    category: "Agents · Evals",
     title: "Frontline",
-    typeLabel: "agent + evals",
+    tags: ["LangGraph", "LLM-as-judge", "Langfuse", "Python"],
+    summary:
+      "A support agent built to be measured: LLM-as-judge scoring, human-in-the-loop review and Langfuse tracing on every run.",
+    highlights: [
+      { label: "Agentic", sub: "Support workflows" },
+      { label: "Evaluated", sub: "Judge + human review" },
+    ],
     status: "POC",
-    summary: "Support agent tested with LLM-as-judge, human review and Langfuse tracing.",
-    metric: "{not yet measured}",
+    statusNote: "Proof of concept",
     links: [],
   },
   {
     id: "gibf",
-    title: "Client analytics, GIBF Associates",
-    typeLabel: "data engineering",
-    status: "Client engagement",
+    category: "Data engineering · Client analytics",
+    title: "Client Analytics at GIBF",
+    tags: ["Redshift", "SQL", "Star schema"],
     summary:
-      "Redshift star schema over 10M+ rows serving 50+ financial-services clients; led 4 interns.",
-    metric: "{metric}",
+      "Built a Redshift star schema over 10M+ rows serving 50+ financial-services clients across African and Asian markets, and led a team of four interns.",
+    highlights: [
+      { label: "50+ clients", sub: "Financial services" },
+      { label: "10M+ rows", sub: "Star schema" },
+    ],
+    status: "Client engagement",
+    statusNote: "2022 – 2024",
     links: [],
   },
 ];

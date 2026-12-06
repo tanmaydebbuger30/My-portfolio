@@ -1,86 +1,89 @@
-// Systems.tsx: section01. One big flagship card, then smaller cards.
-
-import{projects, type Status} from "../data/content";
+// Systems.tsx: section 01, in the harrisonjansma.com layout.
+// Top: the LiveDemo showcase card (featured project).
+// Below: numbered rows for every OTHER project.
+// Each row: number | category + title + tech pills | description | highlights.
+import { projects, type Status } from "../data/content";
+import LiveDemo from "./LiveDemo";
 import "./Systems.css";
 
-function statusClass(status : Status) {
-    return "badge badge--" + status.toLowerCase().replaceAll(" ", "-");
+// "Under Maintenance" -> "status--under-maintenance" (colors the status highlight)
+function statusClass(status: Status) {
+  return "row__status status--" + status.toLowerCase().replaceAll(" ", "-");
 }
 
-function isURL(value?: string){
-    return value!== undefined && value.startsWith("http");
+// Only treat it as a link once the {placeholder} is replaced by a real URL
+function isUrl(value?: string) {
+  return value !== undefined && value.startsWith("http");
 }
 
 export default function Systems() {
-    const flagship = projects.find((p) => p.featured);
-    const others = projects.filter((p) => !p.featured);
+  // The featured project lives in the LiveDemo card, so the rows skip it
+  const rows = projects.filter((p) => !p.featured);
 
-    return(
-        <section id="work" className=" sytems container">
-            <p className = "eyebrow"> 01· Systems</p> 
-            <h2 className="systems__title">Systems I've built and shipped.</h2>
+  return (
+    <section id="work" className="systems container">
+      <p className="eyebrow">01 · Systems</p>
+      <h2 className="systems__title">Systems I've built and shipped.</h2>
 
-            {/* -------------Flagship card ------------ */}
-            {flagship && (
-                <article className="flagship">
-                    <div className = "flag__top">
-                        <p className="eyebrow"> Flagship · {flagship.typeLabel} </p>
-                        <span className={statusClass(flagship.status)} >{flagship.status}</span>
-                    </div>
+      {/* Showcase card for the featured project */}
+      <LiveDemo />
 
-                    <h3 className="flagship__name">{flagship.title}</h3>
-                    <p className="flagship__summary">{flagship.summary}</p>
-                    <p className="flagship__metric">{flagship.metric}</p>
+      <ol className="systems__list">
+        {rows.map((project, index) => (
+          // id lets the Skills chips jump here (e.g. href="#lexitalk")
+          <li key={project.id} id={project.id} className="row">
+            {/* Column 1: number */}
+            <span className="row__num">{String(index + 1).padStart(2, "0")}</span>
 
-                    <div className="flagship__actions">
-                        {isURL(flagship.liveUrl) && (
-                            <a href={flagship.liveUrl} className = "btn btn--primary" target = "_blank"  rel="noreferrer">
-                                Open the Live Demo
-                            </a>
+            {/* Column 2: category, title, tech pills, links */}
+            <div className="row__main">
+              <p className="row__category">{project.category}</p>
+              <h3 className="row__title">{project.title}</h3>
 
-                        )}
-                        {flagship.writeupUrl && (
-                            <a href = {flagship.writeupUrl} className="btn">
-                                read the write-up
-                            </a>
-                        )}
-
-                        {flagship.links.map((link) => (
-                            <a key={link.href} href={link.href} className="btn" target="_blank" rel="noreferrer">
-                                {link.label} →
-                            </a>
-                        ))}
-                    </div>
-                </article>
-            )}
-
-                    {/* ---------- Smaller cards ---------- */}
-            <ol className="systems__grid">
-                {others.map((project, index) => (
-                <li key={project.id} className="card">
-                    <div className="card__top">
-                    {/* +2 because the flagship counts as 01 */}
-                    <span className="card__num">{String(index + 2).padStart(2, "0")}</span>
-                    <span className={statusClass(project.status)}>{project.status}</span>
-                    </div>
-
-                    <h3 className="card__name">{project.title}</h3>
-                    <p className="card__type">{project.typeLabel}</p>
-                    <p className="card__summary">{project.summary}</p>
-                    <p className="card__metric">{project.metric}</p>
-
-                    {project.links.length > 0 && (
-                    <div className="card__links">
-                        {project.links.map((link) => (
-                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                            {link.label} →
-                        </a>
-                        ))}
-                    </div>
-                    )}
-                </li>
+              <ul className="row__tags">
+                {project.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
                 ))}
-            </ol>
-        </section>
-    );
+              </ul>
+
+              <div className="row__actions">
+                {isUrl(project.liveUrl) && (
+                  <a href={project.liveUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
+                    Open the live demo
+                  </a>
+                )}
+                {project.writeupUrl && (
+                  <a href={project.writeupUrl} className="btn">
+                    Read the write-up
+                  </a>
+                )}
+                {project.links.map((link) => (
+                  <a key={link.href} href={link.href} className="row__link" target="_blank" rel="noreferrer">
+                    {link.label} →
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 3: description */}
+            <p className="row__summary">{project.summary}</p>
+
+            {/* Column 4: highlights, then the status as the last highlight */}
+            <dl className="row__highlights">
+              {project.highlights.map((h) => (
+                <div key={h.label}>
+                  <dt>{h.label}</dt>
+                  <dd>{h.sub}</dd>
+                </div>
+              ))}
+              <div>
+                <dt className={statusClass(project.status)}>{project.status}</dt>
+                <dd>{project.statusNote}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }

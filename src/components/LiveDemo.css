@@ -1,0 +1,173 @@
+/* LiveDemo.css */
+.demo {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-6);
+    align-items: center;
+    padding: var(--space-6);
+    margin-bottom: var(--space-12);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 20px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 10%, var(--surface)),
+      var(--surface)
+    );
+  }
+  
+  /* ---------- Left side ---------- */
+  .demo__pill {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .demo__title {
+    font-family: var(--font-sans);
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-3);
+  }
+  
+  .demo__description {
+    margin: var(--space-2) 0 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  
+  .demo__tags {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  
+  .demo__tags li {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  
+  .demo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  
+  /* Accent-colored main button, only inside this card */
+  .demo__primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  
+  .demo__primary:hover {
+    color: #fff;
+  }
+  
+  /* ---------- Right side: browser mockup ---------- */
+  .browser {
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;           /* clips the screenshot to the rounded corners */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    background: #0d0f14;
+  }
+  
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+  }
+  
+  .browser__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+  
+  .browser__url {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+    padding-right: 40px;        /* balances the dots so the URL looks centered */
+  }
+  
+  .browser__body {
+    position: relative;         /* lets the overlay sit on top of the image */
+    aspect-ratio: 16 / 10;
+  }
+  
+  .browser__shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(3px) brightness(0.55);
+    transform: scale(1.03);     /* hides the soft blurred edge */
+  }
+  
+  .browser__overlay {
+    position: absolute;
+    inset: 0;                   /* covers the whole body */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+  }
+  
+  .browser__run {
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 50%, transparent);
+    transition: transform 150ms ease;
+  }
+  
+  .browser__run:hover {
+    transform: scale(1.04);
+    color: #fff;
+  }
+  
+  .browser__hint {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  /* ---------- Phones and tablets: stack, mockup on top ---------- */
+  @media (max-width: 900px) {
+    .demo {
+      grid-template-columns: 1fr;
+      padding: var(--space-4);
+    }
+    .browser {
+      order: -1;                /* moves the mockup above the text */
+    }
+  }
