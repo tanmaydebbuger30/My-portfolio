@@ -5,11 +5,10 @@ import SystemDiagram from "../components/SystemDiagram";
 import Systems from "../components/Systems";
 import WhatIWorkOn from "../components/WhatIWorkOn";
 import HowIWork from "../components/HowIWork";
-// Add these back as each section is ready:
-// import Skills from "../components/Skills";
-// import Certifications from "../components/Certifications";
-// import About from "../components/About";
-// import Contact from "../components/Contact";
+// import Skills from "../components/Skills";   // add back after Step 10
+import Certifications from "../components/Certifications";
+import About from "../components/About";
+import Contact from "../components/Contact";
 
 export default function Home() {
   // Arriving from a case study via "/#work"? Scroll to that section.
@@ -27,9 +26,9 @@ export default function Home() {
       <WhatIWorkOn />
       <HowIWork />
       {/* <Skills /> */}
-      {/* <Certifications /> */}
-      {/* <About /> */}
-      {/* <Contact /> */}
+      <Certifications />
+      <About />
+      <Contact />
     </main>
   );
 }
