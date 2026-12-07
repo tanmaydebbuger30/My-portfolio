@@ -5,7 +5,7 @@ import SystemDiagram from "../components/SystemDiagram";
 import Systems from "../components/Systems";
 import WhatIWorkOn from "../components/WhatIWorkOn";
 import HowIWork from "../components/HowIWork";
-// import Skills from "../components/Skills";   // add back after Step 10
+import Skills from "../components/Skills";   // add back after Step 10
 import Certifications from "../components/Certifications";
 import About from "../components/About";
 import Contact from "../components/Contact";
@@ -25,7 +25,7 @@ export default function Home() {
       <Systems />
       <WhatIWorkOn />
       <HowIWork />
-      {/* <Skills /> */}
+      <Skills />
       <Certifications />
       <About />
       <Contact />

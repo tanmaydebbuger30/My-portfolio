@@ -338,15 +338,48 @@ export const workSteps = [
   { step: "Post Deployment", detail: "Monitoring, fixes and help after launch" },
 ];
 
-// ---------- CAPABILITIES (each points at the project that proves it) ----------
-export const capabilities = [
-  { name: "LangGraph agents", proofId: "frontline" },
-  { name: "RAG", proofId: "lexitalk" },
-  { name: "Evals", proofId: "frontline" },
-  { name: "AWS data pipelines", proofId: "data-discovery" },
-  { name: "Client demos", proofId: "data-discovery" },
-];
+// ---------- 04 SKILLS & TOOLING ----------
+// Every skill points at the project that proves it (proofId = a project id).
+// Only list a skill if that project really used it.
+export type SkillGroup = {
+  group: string;
+  skills: { name: string; proofId: string }[];
+};
 
+export const skillGroups: SkillGroup[] = [
+  {
+    group: "AI engineering",
+    skills: [
+      { name: "RAG", proofId: "complianceguard" },
+      { name: "LangGraph agents", proofId: "frontline" },
+      { name: "LLM-as-judge evals", proofId: "frontline" },
+      { name: "LoRA fine-tuning", proofId: "lexitalk" },
+    ],
+  },
+  {
+    group: "Data engineering",
+    skills: [
+      { name: "AWS Glue ETL", proofId: "data-discovery" },
+      { name: "Redshift", proofId: "gibf" },
+      { name: "SQL", proofId: "gibf" },
+    ],
+  },
+  {
+    group: "Client delivery",
+    skills: [
+      { name: "Requirements gathering", proofId: "data-discovery" },
+      { name: "Technical demos", proofId: "data-discovery" },
+      { name: "Team leadership", proofId: "gibf" },
+    ],
+  },
+  {
+    group: "Frontend",
+    skills: [
+      { name: "TypeScript", proofId: "lexitalk" },
+      { name: "React", proofId: "lexitalk" },
+    ],
+  },
+];
 // ---------- CERTIFICATIONS ----------
 export const certifications: Certification[] = [
   {
