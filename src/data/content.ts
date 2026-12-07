@@ -92,7 +92,7 @@ export const projects: Project[] = [
     status: "Live",
     statusNote: "Publicly deployed",
     featured: true,
-    liveUrl: "{live URL}",
+    liveUrl: "https://complianceguard-ai-l4aq.onrender.com",
     links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/Rag_agent" }],
     demoDescription:
     "{3-4 lines: what you can do in the demo, e.g. 'Ask a compliance question and watch it retrieve the relevant policy passages and answer with citations.' Then the stack in plain words.}",
