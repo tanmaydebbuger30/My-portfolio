@@ -1,27 +1,15 @@
-// App.tsx: assembles the homepage, one section after another.
+// App.tsx: the nav on every page, then whichever page matches the URL.
+import { Routes, Route } from "react-router-dom";
 import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-// import SelectedWork from "./components/SelectedWork";
-import HowIWork from "./components/HowIWork";
-// import Certifications from "./components/Certifications";
-// import About from "./components/About";
-// import Contact from "./components/Contact";
-import SystemDiagram from "./components/SystemDiagram";
-import Systems from "./components/Systems";
-import WhatIWorkOn from "./components/WhatIWorkOn";
+import Home from "./pages/Home";
 
 function App() {
   return (
     <>
-      {/* <> </> is a "fragment": it groups elements without adding an extra div */}
       <Nav />
-      <main>
-      <Hero />
-      <SystemDiagram />
-      <Systems />
-      <HowIWork />
-      <WhatIWorkOn />
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
     </>
   );
 }
