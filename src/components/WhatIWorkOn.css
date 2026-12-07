@@ -1,0 +1,83 @@
+/* WhatIWorkOn.css */
+.focus {
+    padding-bottom: var(--space-12);
+  }
+  
+  .focus__eyebrow {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  
+  .focus__title {
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-2);
+  }
+  
+  .focus__sub {
+    margin: var(--space-2) 0 var(--space-6);
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  
+  /* The grid trick: a 1px gap over a "rule"-colored background
+     draws the thin lines between cards, like Jansma's table look */
+  .focus__grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    overflow: hidden;            /* clips the corner cards to the rounded border */
+  }
+  
+  .focus__card {
+    background: var(--surface);
+    padding: var(--space-4);
+  }
+  
+  .focus__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  
+  .focus__name {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: var(--space-3);
+  }
+  
+  .focus__detail {
+    margin: var(--space-1) 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  
+  /* Tablets: 2 columns. Phones: 1 column */
+  @media (max-width: 900px) {
+    .focus__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .focus__grid {
+      grid-template-columns: 1fr;
+    }
+  }

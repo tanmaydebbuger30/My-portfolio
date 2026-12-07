@@ -269,3 +269,53 @@ export const lexitalkPipeline: PipelineNode[] = [
       "Voice questions get audio plus text back; typed questions get text. An English toggle is always one tap away.",
   },
 ];
+
+
+// ------------------02 What I Work On------------------------
+// icon = which Lucide icon to show (mapped in WhatIworkOn.tsx)
+
+export type FocusArea = {
+  icon : "agents" | "retrieval" | "evals" | "data" | "clients" | "team";
+  title : string;
+  detail : string;
+
+};
+
+export const focusAreas : FocusArea [] = [
+  {
+    icon : "agents",
+    title  : "Agentic AI",
+    detail : "Multi - step LangFraph agents with tool calling, shipped with CI/CD and evaluation harness so they can be trusted.",
+  },
+
+  {
+    icon : "retrieval",
+    title  : "Retrieval & RAG",
+    detail : "Answers grounded in real source documents, from US law in 24+ languages to compliance policies.",
+  },
+  {
+    icon : "evals",
+    title : "LLM Evaluation",
+    detail : "LLM-as-judge scoring, human-in0the-loop review, hallucination checks and LangFuse tracing for systems that aren't deterministic.",
+
+  },
+
+  {
+    icon: "data",
+    title: "Data Engineering",
+    detail:
+      "AWS Glue ETL, Bronze/Silver/Gold layers and Redshift star schemas over 10M+ rows.",
+  },
+  {
+    icon: "clients",
+    title: "Client Delivery",
+    detail:
+      "Turning an enterprise client's requirements into a supported deployment, with demos and walkthroughs for their stakeholders.",
+  },
+  {
+    icon: "team",
+    title: "Team Leadership",
+    detail:
+      "Led a team of four interns delivering analytics for 50+ financial-services client accounts.",
+  },
+];

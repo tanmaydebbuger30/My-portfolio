@@ -8,6 +8,7 @@ import HowIWork from "./components/HowIWork";
 // import Contact from "./components/Contact";
 import SystemDiagram from "./components/SystemDiagram";
 import Systems from "./components/Systems";
+import WhatIWorkOn from "./components/WhatIWorkOn";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <SystemDiagram />
       <Systems />
       <HowIWork />
+      <WhatIWorkOn />
       </main>
     </>
   );
