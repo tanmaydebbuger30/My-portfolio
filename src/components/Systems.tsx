@@ -1,7 +1,7 @@
 // Systems.tsx: section 01, in the harrisonjansma.com layout.
 // Top: the LiveDemo showcase card (featured project).
-// Below: numbered rows for every OTHER project.
-// Each row: number | category + title + tech pills | description | highlights.
+// Below: numbered rows for every OTHER project. Rows with a caseStudy are clickable.
+import { Link } from "react-router-dom";
 import { projects, type Status } from "../data/content";
 import LiveDemo from "./LiveDemo";
 import "./Systems.css";
@@ -25,20 +25,31 @@ export default function Systems() {
       <p className="eyebrow">01 · Systems</p>
       <h2 className="systems__title">Systems I've built and shipped.</h2>
 
-      {/* Showcase card for the featured project */}
       <LiveDemo />
 
       <ol className="systems__list">
         {rows.map((project, index) => (
-          // id lets the Skills chips jump here (e.g. href="#lexitalk")
-          <li key={project.id} id={project.id} className="row">
+          <li
+            key={project.id}
+            id={project.id}
+            className={project.caseStudy ? "row row--link" : "row"}
+          >
             {/* Column 1: number */}
             <span className="row__num">{String(index + 1).padStart(2, "0")}</span>
 
             {/* Column 2: category, title, tech pills, links */}
             <div className="row__main">
               <p className="row__category">{project.category}</p>
-              <h3 className="row__title">{project.title}</h3>
+              <h3 className="row__title">
+                {/* With a write-up, the title link stretches over the whole row */}
+                {project.caseStudy ? (
+                  <Link to={`/work/${project.id}`} className="row__stretch">
+                    {project.title}
+                  </Link>
+                ) : (
+                  project.title
+                )}
+              </h3>
 
               <ul className="row__tags">
                 {project.tags.map((tag) => (
@@ -52,16 +63,14 @@ export default function Systems() {
                     Open the live demo
                   </a>
                 )}
-                {project.writeupUrl && (
-                  <a href={project.writeupUrl} className="btn">
-                    Read the write-up
-                  </a>
-                )}
                 {project.links.map((link) => (
                   <a key={link.href} href={link.href} className="row__link" target="_blank" rel="noreferrer">
                     {link.label} →
                   </a>
                 ))}
+                {project.caseStudy && (
+                  <span className="row__more">Read the case study →</span>
+                )}
               </div>
             </div>
 

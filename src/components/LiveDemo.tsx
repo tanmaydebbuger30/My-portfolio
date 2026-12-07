@@ -1,5 +1,6 @@
 // LiveDemo.tsx: the showcase card for the featured project (harrisonjansma.com style).
 // Left: pill, title, description, tech pills, buttons. Right: browser mockup + "Run it here".
+import { Link } from "react-router-dom";
 import { projects } from "../data/content";
 import "./LiveDemo.css";
 
@@ -9,10 +10,9 @@ function isUrl(value?: string) {
 
 export default function LiveDemo() {
   const demo = projects.find((p) => p.featured);
-  if (!demo) return null; // no featured project = render nothing
+  if (!demo) return null;
 
   const hasLive = isUrl(demo.liveUrl);
-  // new URL(...).host turns "https://app.example.com/page" into "app.example.com"
   const host = hasLive ? new URL(demo.liveUrl!).host : "{live URL}";
 
   return (
@@ -35,8 +35,10 @@ export default function LiveDemo() {
               Open the live demo
             </a>
           )}
-          {demo.writeupUrl && (
-            <a href={demo.writeupUrl} className="btn">Read the write-up</a>
+          {demo.caseStudy && (
+            <Link to={`/work/${demo.id}`} className="btn">
+              Read the write-up
+            </Link>
           )}
           {demo.links.map((link) => (
             <a key={link.href} href={link.href} className="btn" target="_blank" rel="noreferrer">
@@ -46,7 +48,7 @@ export default function LiveDemo() {
         </div>
       </div>
 
-      {/* ---------- Right side: fake browser window ---------- */}
+      {/* ---------- Right side: browser mockup ---------- */}
       <div className="browser" aria-hidden={!hasLive}>
         <div className="browser__bar">
           <span className="browser__dot" />
@@ -61,7 +63,6 @@ export default function LiveDemo() {
               src={demo.screenshot}
               alt=""
               className="browser__shot"
-              // hide the broken-image icon if the file isn't there yet
               onError={(e) => (e.currentTarget.style.display = "none")}
             />
           )}
@@ -71,7 +72,7 @@ export default function LiveDemo() {
               <a href={demo.liveUrl} className="browser__run" target="_blank" rel="noreferrer">
                 ▶ Run it here
               </a>
-              <p className="browser__hint">opens the real app in a new tab</p>
+              <p className="browser__hint">opens in a new tab · may take ~30s to wake up</p>
             </div>
           )}
         </div>
