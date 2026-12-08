@@ -65,7 +65,7 @@ export const profile = {
   headline: "I'm a tech guy who builds, scales and sells AI systems.",
   subheadline:
     "Applied AI engineer working with real customers, from the first requirements call to deployment.",
-  location: "  location: New York, NY or San Francisco, CA",
+  location: "New York, NY or San Francisco, CA",
   email: "tpendharkar1@gmail.com",
   github: "https://github.com/tanmaydebbuger30",
   linkedin: "https://www.linkedin.com/in/tanmaypendharkar",
@@ -75,7 +75,6 @@ export const profile = {
     "I'm a forward deployed engineer who turns customer problems into production ML and LLM systems, from the first discovery call to deployment.",
     "At Ardent Privacy I built evaluation and data integrations for three enterprise clients. At Worldient I put a RAG pipeline into production. On my own, I've shipped two live RAG products as the sole engineer.",
     "Before that, at GIBF Associates in Pune, I led India and Africa trade analytics across 50+ client accounts and mentored four interns.",
-  
   ],
 };
 
@@ -86,7 +85,6 @@ export const heroStats: string[] = [
   "Agents · RAG · Evals",
 ];
 
-// ---------- 01 EXPERIENCE (newest first) ----------
 // ---------- 01 EXPERIENCE (newest first, matches the résumé) ----------
 export const experience: Job[] = [
   {
@@ -153,7 +151,7 @@ export const projects: Project[] = [
       "Evidence-based HIPAA Security Rule gap analysis, not a PDF chatbot: it checks an organization's policies against the regulation, quotes the evidence behind every finding and routes uncertain ones to a human reviewer.",
     highlights: [
       { label: "HIPAA", sub: "9 Security Rule requirements" },
-      { label: "Verified quotes", sub: "Every citation checked verbatim" },
+      { label: "72% top-1", sub: "Retrieval on 50 test questions" },
     ],
     status: "Live",
     statusNote: "Publicly deployed on Render",
@@ -165,36 +163,53 @@ export const projects: Project[] = [
     screenshot: "/demo/complianceguard.jpg",
     caseStudy: {
       lead:
-        "ComplianceGuard compares an organization's policies against the HIPAA Security Rule, quotes the evidence behind every finding, verifies those quotes and routes uncertain findings to a human reviewer. It does not make legal determinations of compliance.",
+        "ComplianceGuard checks an organization's security policies against nine HIPAA Security Rule requirements. Every finding quotes the exact evidence sentence, every quote is verified against the source, and uncertain findings go to a human reviewer. It does not make legal determinations of compliance.",
       sections: [
         {
           heading: "The problem",
           body: [
-            "Compliance readiness reviews mean reading policies against dense regulation line by line. A chatbot over PDFs can't be trusted for this: it can invent quotes and blur 'no evidence found' with 'requirement not met'.",
+            "Compliance readiness reviews mean reading policies against dense regulation line by line. A chatbot over PDFs can't be trusted for this: it can invent quotes, and it blurs 'no evidence found' with 'requirement not met'.",
+            "V1 covers Access Control (§164.312(a)) plus three administrative standards: the assigned security official, security incident procedures and periodic evaluation (§164.308).",
           ],
         },
         {
           heading: "What I did, end to end",
-          body: ["{Honest authorship: what you built yourself, and what you built with Claude Code and then reviewed.}"],
+          body: [
+            "I wrote the foundations myself: an eCFR XML parser that rebuilds the regulation's hierarchy (standard to implementation specification) using a stack of paragraph markers; the reviewed control catalog with its tests; and heading detection for the HHS guidance PDF based on font size and weight.",
+            "I built the rest with Claude Code at my direction: section and table-row chunking, keyword retrieval with citation and jargon boosts merged by rank, the LangGraph workflow (plan → retrieve → assess → verify → route → report), the rule-based and Claude assessors, citation checks, human review, the report, the FastAPI backend, the React UI, the evaluation sets, and the Docker deployment on Render. I ran, tested and debugged it, and shipped it.",
+          ],
         },
         {
           heading: "Key design decisions",
           body: [
             "Binding law is looked up, not retrieved: the requirements have known IDs, so similarity search could only add error. Retrieval is used where the question is fuzzy.",
-            "Code controls the flow: the LangGraph workflow decides which controls exist and what goes to review, and every quote must appear verbatim in its source before anyone sees it.",
+            "Code controls the flow: the workflow decides which controls exist and what goes to review, and every quote must appear verbatim in its source before anyone sees it.",
             "Absence of evidence is not 'not met': 'insufficient evidence' and 'not met' are separate statuses.",
+          ],
+        },
+        {
+          heading: "What broke and how I fixed it",
+          body: [
+            "The evaluation caught a feature that did nothing. A jargon map, so that 'break-glass' finds the emergency access requirement, had no measurable effect because it only appended words to the search query. I turned it into a ranked list of its own, merged with the others, and first-place hits rose from 0.711 to 0.737.",
+            "Control ranking was biased toward Access Control. Summing chunk scores rewarded controls that simply had more chunks, so I ranked each control by its single best chunk instead.",
+            "The parser produced a wrong ID, 164.312(a)(2)(b), because of an and/or precedence bug in my own code. Parentheses fixed it, and a test now guards it. Extending the parser to §164.308 surfaced two more: untitled paragraphs crashed it, and a requirement without a 'Standard:' label attached to the wrong parent. A parent now has to share the requirement's top-level letter.",
+            "Deployment failed first on Hugging Face, where Docker Spaces now need a paid plan, so I moved it to Render's free plan.",
           ],
         },
         {
           heading: "How I measured it",
           body: [
-            "Retrieval on 50 queries: Hit@1 0.72, Hit@3 0.80, MRR 0.783. The rule-based assessor scored 0.852 status accuracy on 27 cases.",
-            "These are small draft datasets labelled by the same author, so they're a regression baseline, not a final result. Dense retrieval and the Claude assessor haven't been evaluated yet.",
+            "Retrieval: the right requirement ranks first 72% of the time on 50 test questions (MRR 0.783), but only 33% of the time for plain-language questions, which is the clearest weakness.",
+            "Assessment: the rule-based assessor is 85% accurate on 27 cases, with 37 automated tests protecting every release.",
+            "The caveat: I wrote the labels myself and they haven't been independently reviewed, and some patterns were fixed using the same cases they're scored on. I treat these numbers as a regression baseline, not a final result.",
           ],
         },
         {
-          heading: "What broke and how I fixed it",
-          body: ["{Pick one bug from your project journal and tell it in 2-3 sentences: symptom, cause, fix.}"],
+          heading: "What I'd do differently",
+          body: [
+            "Keep a held-out test set from day one, so fixes are never scored on the cases that prompted them, and get the labels reviewed by someone else.",
+            "Close the plain-language gap next: evaluate dense retrieval and the Claude assessor, which aren't measured yet.",
+          ],
         },
       ],
     },
@@ -312,15 +327,15 @@ export const projects: Project[] = [
   {
     id: "data-discovery",
     kind: "work",
-    category: "Forward deployed Intern· Data",
+    category: "Forward deployed Intern · Data",
     title: "Enterprise Data Discovery",
     tags: ["ML classification", "AWS Glue", "Redshift"],
     summary:
       "Gathered a bank client's business requirements and supported the setup of ML-based metadata classification to find sensitive data at Ardent Privacy.",
     highlights: [
-        { label: "Leading bank", sub: "Owned classification requirements" },
-        { label: "Compliance", sub: "HIPAA · GDPR · SOC" },
-      ],
+      { label: "Leading bank", sub: "Owned classification requirements" },
+      { label: "Compliance", sub: "HIPAA · GDPR · SOC" },
+    ],
     status: "Confidential",
     statusNote: "Client work under NDA",
     links: [],
@@ -438,7 +453,8 @@ export const focusAreas: FocusArea[] = [
   {
     icon: "team",
     title: "Team Leadership",
-    detail: "Mentored four interns to independent delivery and managed 50+ client accounts with business and government stakeholders.",
+    detail:
+      "Mentored four interns to independent delivery and managed 50+ client accounts with business and government stakeholders.",
   },
 ];
 
@@ -526,7 +542,7 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/// ---------- 06 CERTIFICATIONS (newest first) ----------
+// ---------- 06 CERTIFICATIONS (newest first) ----------
 export const certifications: Certification[] = [
   {
     issuer: "Anthropic · CodePath",
@@ -562,6 +578,7 @@ export const keyFacts = [
   { label: "Education", value: "MS Data Science, UMBC, 2026" },
   { label: "Focus", value: "Agents, RAG, evals" },
 ];
+
 // ---------- LEXITALK SYSTEM DIAGRAM (hero) ----------
 export type PipelineNode = {
   id: string;
