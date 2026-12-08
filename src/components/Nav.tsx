@@ -1,6 +1,7 @@
 // Nav.tsx: the top bar. Your name on the left, section links and résumé on the right.
 import { profile } from "../data/content";
 import "./Nav.css";
+import { Link } from "react-router-dom";
 
 // The section links. Each href "#work" jumps to the element with id="work".
 const links = [
@@ -14,7 +15,14 @@ const links = [
 export default function Nav() {
   return (
     <header className="nav">
-      <div className="container nav__inner">
+              {/* Goes to the homepage from any page, and scrolls to the top */}
+              <Link
+          to="/"
+          className="nav__name"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          {profile.name}
+        </Link>
         <a href="#nav" className="nav__name">
           {profile.name}
         </a>
