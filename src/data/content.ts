@@ -526,26 +526,32 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-// ---------- 06 CERTIFICATIONS ----------
+/// ---------- 06 CERTIFICATIONS (newest first) ----------
 export const certifications: Certification[] = [
   {
     issuer: "Anthropic · CodePath",
     name: "AI Fluency for Builders",
     date: "Nov 2026",
-    verifyUrl: "{verify link}",
+    verifyUrl: "https://verify.skilljar.com/c/a2mwhvaqv2m5",
     appliedIn: "Prompt Coach, Clinic Wait",
-  },
-  {
-    issuer: "Anthropic",
-    name: "AI Fluency: Framework & Foundations",
-    date: "Nov 2026",
-    verifyUrl: "{verify link}",
   },
   {
     issuer: "Anthropic",
     name: "AI Fluency: Capabilities & Limitations",
     date: "Nov 2026",
-    verifyUrl: "{verify link}",
+    verifyUrl: "https://verify.skilljar.com/c/nge34qv8bnqw",
+  },
+  {
+    issuer: "Anthropic",
+    name: "AI Fluency: Framework & Foundations",
+    date: "Nov 2026",
+    verifyUrl: "https://verify.skilljar.com/c/96tvqhnpc2jq",
+  },
+  {
+    issuer: "Databricks Academy",
+    name: "Generative AI Fundamentals",
+    date: "Apr 2026",
+    verifyUrl: "https://credentials.databricks.com/bd6027b2-0966-4fe1-94eb-447c8b669f2c",
   },
 ];
 
