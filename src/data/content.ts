@@ -3,9 +3,6 @@
 // Rule: only real, verifiable facts. Anything unconfirmed stays in {braces}.
 
 // ---------- TYPES ----------
-// A "type" describes the shape of an object. TypeScript will warn you
-// if you forget a field or misspell one.
-
 export type Status =
   | "Live"
   | "Prototype"
@@ -27,16 +24,16 @@ export type CaseStudy = {
 
 export type Project = {
   id: string;                 // also the case study URL: /work/<id>
-  category: string;           // accent label above the title, e.g. "Retrieval · RAG"
+  kind?: "work";              // "work" = job case study: reached from Experience, hidden from Projects
+  category: string;           // accent label above the title
   title: string;
-  tags: string[];             // tech pills: only tools you actually used
+  tags: string[];             // tech pills: only tools actually used
   summary: string;            // the 2-3 line description in the middle column
   highlights: Highlight[];    // 2 highlights; status is added as the last one automatically
   status: Status;
-  statusNote: string;         // small line under the status, e.g. "Governed rollout"
+  statusNote: string;         // small line under the status
   featured?: boolean;         // true = shown in the Live Demo showcase card
   liveUrl?: string;           // "Open the live demo" appears once it starts with http
-  writeupUrl?: string;        // old field: delete once LiveDemo.tsx uses caseStudy (step B8)
   links: { label: string; href: string }[];
   demoDescription?: string;   // longer text for the showcase card
   screenshot?: string;        // must match the file in /public exactly
@@ -55,6 +52,10 @@ export type Job = {
   company: string;
   role: string;
   dates: string;
+  location: string;
+  bullets: string[];       // 2-4 things you actually did
+  tags: string[];          // tools used in THIS job
+  caseStudyId?: string;    // id of a work case study in `projects`, if any
 };
 
 // ---------- SITE-WIDE INFO ----------
@@ -64,16 +65,17 @@ export const profile = {
   headline: "I'm a tech guy who builds, scales and sells AI systems.",
   subheadline:
     "Applied AI engineer working with real customers, from the first requirements call to deployment.",
-  location: "{location}",
+  location: "  location: New York, NY or San Francisco, CA",
   email: "tpendharkar1@gmail.com",
   github: "https://github.com/tanmaydebbuger30",
   linkedin: "https://www.linkedin.com/in/tanmaypendharkar",
   resumeUrl: "/resume.pdf",
   now: "{one line: what you're building right now}",
   bio: [
-    "I started in client analytics at GIBF Associates, building Redshift pipelines for 50+ financial-services clients and leading a team of four interns.",
-    "At Worldient I built LangGraph agents with CI/CD and evaluation harnesses. At Ardent Privacy I worked with enterprise clients on data discovery and compliance, gathering requirements and supporting their deployments.",
-    "Today I build agents, retrieval systems and evals, and I care most about the part where they meet real customers.",
+    "I'm a forward deployed engineer who turns customer problems into production ML and LLM systems, from the first discovery call to deployment.",
+    "At Ardent Privacy I built evaluation and data integrations for three enterprise clients. At Worldient I put a RAG pipeline into production. On my own, I've shipped two live RAG products as the sole engineer.",
+    "Before that, at GIBF Associates in Pune, I led India and Africa trade analytics across 50+ client accounts and mentored four interns.",
+  
   ],
 };
 
@@ -84,42 +86,116 @@ export const heroStats: string[] = [
   "Agents · RAG · Evals",
 ];
 
-// ---------- 01 SYSTEMS ----------
+// ---------- 01 EXPERIENCE (newest first) ----------
+// ---------- 01 EXPERIENCE (newest first, matches the résumé) ----------
+export const experience: Job[] = [
+  {
+    company: "NAN Technologies Inc.",
+    role: "Laboratory IT & Data Analyst",
+    dates: "Sep 2026 – Present",
+    location: "Baltimore, MD",
+    bullets: [
+      "Keep regulated test data audit-ready for EPA and TNI submissions by cross-checking records across 3 LIMS stages.",
+    ],
+    tags: ["LIMS", "Data QA", "EPA · TNI"],
+  },
+  {
+    company: "Ardent Privacy",
+    role: "Forward Deployed Engineer Intern",
+    dates: "Jun 2025 – Oct 2026",
+    location: "Baltimore, MD",
+    bullets: [
+      "Caught 25% more faulty LLM outputs across 10,000+ records by owning the LLM evaluation pipeline end to end: A/B tests with semantic similarity scoring and schema validation guardrails on structured outputs.",
+      "Integrated the evaluation pipeline with enterprise data sources across 3 client engagements, building REST API connectors, supporting each deployment and resolving failures in customer infrastructure.",
+      "Built AWS Glue ETL pipelines in a medallion design feeding a Redshift warehouse for HIPAA, GDPR and SOC reporting.",
+      "Owned ML metadata classification requirements while onboarding a leading bank, and supported the crawler deployment.",
+      "Presented compliance automation architecture to enterprise prospects through 3 technical demo decks and video walkthroughs.",
+    ],
+    tags: ["LLM evaluation", "REST APIs", "AWS Glue", "Redshift", "Python"],
+    caseStudyId: "data-discovery",
+  },
+  {
+    company: "Worldient LLC",
+    role: "Agentic AI Engineer Intern",
+    dates: "Jun 2025 – Nov 2025",
+    location: "Herndon, VA",
+    bullets: [
+      "Reduced manual processing 40% across 1,000+ enterprise document workflows by owning a RAG pipeline end to end, from PaddleOCR ingestion and LangGraph agents through production deployment via GitHub Actions CI/CD.",
+      "Scoped 5+ production use cases with customers, defining requirements, data models, evaluation criteria and sign-off.",
+      "Hardened releases by turning recurring failures traced through logs into pytest regression tests, and built evaluation harnesses that checked LangGraph agent outputs in CI before each deployment.",
+      "Rolled out 2 recurring automations to 10–15 teammates, including calendar reminders for key dates found in documents.",
+    ],
+    tags: ["RAG", "LangGraph", "PaddleOCR", "pytest", "GitHub Actions"],
+  },
+  {
+    company: "GIBF Associates",
+    role: "Senior Data Analyst, Analytics Engineering",
+    dates: "Dec 2022 – Jul 2024",
+    location: "Pune, India",
+    bullets: [
+      "Accelerated queries 45% across 10M+ rows by redesigning SQL joins, indexes and data models.",
+      "Generated $100K+ in incremental revenue and held 80% client retention across 50+ accounts by leading India and Africa trade analytics strategy with business owners and government stakeholders.",
+      "Mentored 4 interns to independent delivery by reviewing their technical work and setting team standards.",
+    ],
+    tags: ["SQL", "Data modeling", "Analytics", "Stakeholder management"],
+    caseStudyId: "gibf",
+  },
+];
+
+// ---------- 02 PROJECTS (+ work case studies, marked kind: "work") ----------
 export const projects: Project[] = [
   {
     id: "complianceguard",
-    category: "Retrieval · RAG",
+    category: "Retrieval · Compliance",
     title: "ComplianceGuard AI",
-    tags: ["{LLM}", "{vector store}", "{framework}", "Python"],
+    tags: ["LangGraph", "Claude", "BM25 + RRF retrieval", "FastAPI", "React"],
     summary:
-      "{2-3 lines: who it helps, what it answers, and how it stays grounded in the source documents}",
+      "Evidence-based HIPAA Security Rule gap analysis, not a PDF chatbot: it checks an organization's policies against the regulation, quotes the evidence behind every finding and routes uncertain ones to a human reviewer.",
     highlights: [
-      { label: "Compliance", sub: "{which regulations or documents}" },
-      { label: "{highlight}", sub: "{detail}" },
+      { label: "HIPAA", sub: "9 Security Rule requirements" },
+      { label: "Verified quotes", sub: "Every citation checked verbatim" },
     ],
     status: "Live",
-    statusNote: "Publicly deployed",
+    statusNote: "Publicly deployed on Render",
     featured: true,
     liveUrl: "https://complianceguard-ai-l4aq.onrender.com",
     links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/Rag_agent" }],
     demoDescription:
-      "{3-4 lines: what you can do in the demo, e.g. 'Ask a compliance question and watch it retrieve the relevant policy passages and answer with citations.' Then the stack in plain words.}",
-    screenshot: "/demo/complianceguard.jpg", // check: must match public/demo/complianceguard.jpg
+      "Run an assessment on a fictional sample clinic, or upload your own policies. For each HIPAA control it finds the evidence, quotes it, verifies the quote word for word, and marks it met, partially met, not met or insufficient evidence. Anything uncertain waits for a human reviewer, and you can download the gap analysis as a report.",
+    screenshot: "/demo/complianceguard.jpg",
     caseStudy: {
-      lead: "{One sentence: what you built, for whom, and what it does.}",
+      lead:
+        "ComplianceGuard compares an organization's policies against the HIPAA Security Rule, quotes the evidence behind every finding, verifies those quotes and routes uncertain findings to a human reviewer. It does not make legal determinations of compliance.",
       sections: [
-        { heading: "The problem", body: ["{Who struggles with what, and why it matters.}"] },
-        { heading: "What I did, end to end", body: ["{Scoping, building, and deploying it on Render.}"] },
         {
-          heading: "What broke and how I fixed it",
+          heading: "The problem",
           body: [
-            "{What actually went wrong, specific enough for an outsider to follow.}",
-            "{How you found the root cause, including fixes that didn't work.}",
-            "{What you changed.}",
+            "Compliance readiness reviews mean reading policies against dense regulation line by line. A chatbot over PDFs can't be trusted for this: it can invent quotes and blur 'no evidence found' with 'requirement not met'.",
           ],
         },
-        { heading: "How I measured it", body: ["{Evals, tests or numbers. Or say plainly what isn't measured yet.}"] },
-        { heading: "What I'd do differently", body: ["{One or two honest lessons.}"] },
+        {
+          heading: "What I did, end to end",
+          body: ["{Honest authorship: what you built yourself, and what you built with Claude Code and then reviewed.}"],
+        },
+        {
+          heading: "Key design decisions",
+          body: [
+            "Binding law is looked up, not retrieved: the requirements have known IDs, so similarity search could only add error. Retrieval is used where the question is fuzzy.",
+            "Code controls the flow: the LangGraph workflow decides which controls exist and what goes to review, and every quote must appear verbatim in its source before anyone sees it.",
+            "Absence of evidence is not 'not met': 'insufficient evidence' and 'not met' are separate statuses.",
+          ],
+        },
+        {
+          heading: "How I measured it",
+          body: [
+            "Retrieval on 50 queries: Hit@1 0.72, Hit@3 0.80, MRR 0.783. The rule-based assessor scored 0.852 status accuracy on 27 cases.",
+            "These are small draft datasets labelled by the same author, so they're a regression baseline, not a final result. Dense retrieval and the Claude assessor haven't been evaluated yet.",
+          ],
+        },
+        {
+          heading: "What broke and how I fixed it",
+          body: ["{Pick one bug from your project journal and tell it in 2-3 sentences: symptom, cause, fix.}"],
+        },
       ],
     },
   },
@@ -127,7 +203,7 @@ export const projects: Project[] = [
     id: "lexitalk",
     category: "Multilingual RAG · Voice",
     title: "LexiTalk",
-    tags: ["LegalBERT", "LoRA", "RAG", "TypeScript", "React"],
+    tags: ["LegalBERT", "LoRA", "RAG", "ChromaDB", "Gradio"],
     summary:
       "Explains changes in US law to non-English speakers, answering in their own language by voice or text, grounded in retrieved legal passages.",
     highlights: [
@@ -167,48 +243,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "data-discovery",
-    category: "Forward deployed · Data",
-    title: "Enterprise Data Discovery",
-    tags: ["ML classification", "AWS Glue", "Redshift"],
-    summary:
-      "Gathered a bank client's business requirements and supported the setup of ML-based metadata classification to find sensitive data at Ardent Privacy.",
-    highlights: [
-      { label: "Bank client", sub: "Requirements to rollout" },
-      { label: "Compliance", sub: "HIPAA · GDPR" },
-    ],
-    status: "Confidential",
-    statusNote: "Client work under NDA",
-    links: [],
-    caseStudy: {
-      lead:
-        "At Ardent Privacy I worked on the client side of a data discovery engagement with a large bank: gathering its business requirements and supporting the setup of tools that find sensitive data across its systems.",
-      note:
-        "This is a deliberately high-level account of client work under NDA: the problem, my role and the approach. It contains no client data, internal systems, figures or architecture.",
-      sections: [
-        {
-          heading: "The problem",
-          body: [
-            "Banks hold sensitive data across many systems, and regulations like GDPR require them to know where it lives. Finding it by hand doesn't scale.",
-          ],
-        },
-        {
-          heading: "What I did, end to end",
-          body: [
-            "I gathered the bank's business requirements, then supported the deployment of Ardent's data discovery tools, including a crawler that classifies metadata with machine learning.",
-            "{Add: what the setup involved, who you worked with, and any demos or walkthroughs you ran.}",
-          ],
-        },
-        {
-          heading: "What it demonstrates",
-          body: [
-            "Working directly with an enterprise client: turning business requirements into a working deployment inside their environment.",
-          ],
-        },
-      ],
-    },
-  },
-  {
     id: "frontline",
     category: "Agents · Evals",
     title: "Frontline",
@@ -244,47 +278,126 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "gibf",
-    category: "Data engineering · Client analytics",
-    title: "Client Analytics at GIBF",
-    tags: ["Redshift", "SQL", "Star schema"],
+    id: "research-writer",
+    category: "Agents · Multi-agent",
+    title: "Multi-Agent Research Writer",
+    tags: ["LangGraph", "LangChain", "OpenAI", "Pydantic"],
     summary:
-      "Built a Redshift star schema over 10M+ rows serving 50+ financial-services clients across African and Asian markets, and led a team of four interns.",
+      "A LangGraph pipeline where a researcher, a writer and a critic agent hand work to each other to produce a reviewed article.",
     highlights: [
-      { label: "50+ clients", sub: "Financial services" },
-      { label: "10M+ rows", sub: "Star schema" },
+      { label: "Multi-agent", sub: "Research → write → critique" },
+      { label: "Typed state", sub: "Pydantic models" },
+    ],
+    status: "Prototype",
+    statusNote: "Open source",
+    links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/multi-agent-research-writer" }],
+  },
+  {
+    id: "clinic-wait",
+    category: "Product · Full stack",
+    title: "Clinic Wait Tracker",
+    tags: ["Flask", "SQLite", "Twilio", "pytest"],
+    summary:
+      "Patients check a clinic's estimated wait from any phone, even without JavaScript, and can book or reschedule; desk staff update the queue in one click. English and Spanish.",
+    highlights: [
+      { label: "Any phone", sub: "No-JavaScript pages" },
+      { label: "Tested", sub: "19 acceptance tests" },
+    ],
+    status: "Prototype",
+    statusNote: "Built for real users",
+    links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/clinic-wait" }],
+  },
+
+  // ----- Work case studies (shown under Experience, not Projects) -----
+  {
+    id: "data-discovery",
+    kind: "work",
+    category: "Forward deployed Intern· Data",
+    title: "Enterprise Data Discovery",
+    tags: ["ML classification", "AWS Glue", "Redshift"],
+    summary:
+      "Gathered a bank client's business requirements and supported the setup of ML-based metadata classification to find sensitive data at Ardent Privacy.",
+    highlights: [
+        { label: "Leading bank", sub: "Owned classification requirements" },
+        { label: "Compliance", sub: "HIPAA · GDPR · SOC" },
+      ],
+    status: "Confidential",
+    statusNote: "Client work under NDA",
+    links: [],
+    caseStudy: {
+      lead:
+        "At Ardent Privacy I worked on the client side of a data discovery engagement with a large bank: gathering its business requirements and supporting the setup of tools that find sensitive data across its systems.",
+      note:
+        "This is a deliberately high-level account of client work under NDA: the problem, my role and the approach. It contains no client data, internal systems, figures or architecture.",
+      sections: [
+        {
+          heading: "The problem",
+          body: [
+            "Banks hold sensitive data across many systems, and regulations like GDPR require them to know where it lives. Finding it by hand doesn't scale.",
+          ],
+        },
+        {
+          heading: "What I did, end to end",
+          body: [
+            "While onboarding a leading bank, I owned the requirements for ML-based metadata classification and supported the deployment of the crawler that applies it across the bank's systems.",
+            "{Add: what the setup involved, who you worked with, and any demos or walkthroughs you ran.}",
+          ],
+        },
+        {
+          heading: "What it demonstrates",
+          body: [
+            "Working directly with an enterprise client: turning business requirements into a working deployment inside their environment.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "gibf",
+    kind: "work",
+    category: "Analytics engineering · Client strategy",
+    title: "Trade Analytics at GIBF",
+    tags: ["SQL", "Data modeling", "Analytics"],
+    summary:
+      "Led India and Africa trade analytics across 50+ client accounts, sped up queries 45% over 10M+ rows, and mentored four interns.",
+    highlights: [
+      { label: "$100K+", sub: "Incremental revenue" },
+      { label: "80%", sub: "Client retention, 50+ accounts" },
     ],
     status: "Client engagement",
     statusNote: "2022 – 2024",
     links: [],
     caseStudy: {
       lead:
-        "As Senior Data Analyst at GIBF Associates, I built the analytics foundation behind 50+ financial-services client accounts and led a team of four interns.",
-      note: "Client names and figures are omitted. This describes the work and my role only.",
+        "As Senior Data Analyst at GIBF Associates in Pune, I led India and Africa trade analytics strategy across 50+ client accounts, working with business owners and government stakeholders in each market.",
+      note: "Client names and figures beyond those on my résumé are omitted. This describes the work and my role only.",
       sections: [
         {
           heading: "The problem",
           body: [
-            "{What clients needed, e.g. one reliable source of truth across financial services and supply chain data in African and Asian markets.}",
+            "{What clients and stakeholders needed from the trade analytics, in 1-2 sentences.}",
           ],
         },
         {
           heading: "What I did, end to end",
           body: [
-            "I designed a Redshift star schema over 10M+ rows serving analytics for 50+ client accounts, and led four interns through delivery.",
-            "{Add: what reports or decisions it powered, and how you worked with clients.}",
+            "I redesigned SQL joins, indexes and data models, which made queries 45% faster across 10M+ rows.",
+            "I led trade analytics strategy with business owners and government stakeholders in India and Africa to grow bilateral trade, generating $100K+ in incremental revenue while holding 80% client retention across 50+ accounts.",
+            "I mentored four interns to independent delivery by reviewing their technical work and setting team standards.",
           ],
         },
         {
           heading: "What it demonstrates",
-          body: ["Owning client-facing data work end to end, and leading a small team while doing it."],
+          body: [
+            "Owning client-facing data work end to end: the technical foundation, the stakeholder relationships, and the team.",
+          ],
         },
       ],
     },
   },
 ];
 
-// ---------- 02 WHAT I WORK ON ----------
+// ---------- 03 WHAT I WORK ON ----------
 // icon = which Lucide icon to show (mapped in WhatIWorkOn.tsx)
 export type FocusArea = {
   icon: "agents" | "retrieval" | "evals" | "data" | "clients" | "team";
@@ -325,11 +438,11 @@ export const focusAreas: FocusArea[] = [
   {
     icon: "team",
     title: "Team Leadership",
-    detail: "Led a team of four interns delivering analytics for 50+ financial-services client accounts.",
+    detail: "Mentored four interns to independent delivery and managed 50+ client accounts with business and government stakeholders.",
   },
 ];
 
-// ---------- 03 HOW I WORK ----------
+// ---------- 04 HOW I WORK ----------
 export const workSteps = [
   { step: "Discover", detail: "Client calls and requirements" },
   { step: "Build", detail: "Agents, retrieval and evals" },
@@ -338,22 +451,40 @@ export const workSteps = [
   { step: "Post Deployment", detail: "Monitoring, fixes and help after launch" },
 ];
 
-// ---------- 04 SKILLS & TOOLING ----------
-// Every skill points at the project that proves it (proofId = a project id).
-// Only list a skill if that project really used it.
+// ---------- 05 SKILLS & TOOLING ----------
+// proofId = opens that project's case study on this site.
+// href    = opens a GitHub repo instead (for projects not on the site).
+// Every skill must be backed by real code or work in what it links to.
+export type Skill = { name: string; proofId?: string; href?: string };
+
 export type SkillGroup = {
   group: string;
-  skills: { name: string; proofId: string }[];
+  skills: Skill[];
 };
+
+const gh = (repo: string) => `https://github.com/tanmaydebbuger30/${repo}`;
 
 export const skillGroups: SkillGroup[] = [
   {
     group: "AI engineering",
     skills: [
-      { name: "RAG", proofId: "complianceguard" },
-      { name: "LangGraph agents", proofId: "frontline" },
+      { name: "RAG pipelines", proofId: "complianceguard" },
+      { name: "Hybrid retrieval (BM25 + RRF)", proofId: "complianceguard" },
+      { name: "LangGraph multi-agent", href: gh("multi-agent-research-writer") },
+      { name: "Retrieval evals (Hit@k, MRR)", proofId: "complianceguard" },
       { name: "LLM-as-judge evals", proofId: "frontline" },
+      { name: "Vector DBs (Chroma, FAISS)", proofId: "lexitalk" },
+      { name: "Hugging Face Transformers", href: gh("Multi-Language-Translator-App") },
       { name: "LoRA fine-tuning", proofId: "lexitalk" },
+    ],
+  },
+  {
+    group: "Machine learning",
+    skills: [
+      { name: "scikit-learn & XGBoost", href: gh("bank_fraud_detection") },
+      { name: "Forecasting (LSTM)", href: gh("Baltimore-AQI-predications-using-Regressors") },
+      { name: "Computer vision (PyTorch, OpenCV)", href: gh("Fashion_Recommendation_System") },
+      { name: "Recommender systems", href: gh("Fashion_Recommendation_System") },
     ],
   },
   {
@@ -361,7 +492,28 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "AWS Glue ETL", proofId: "data-discovery" },
       { name: "Redshift", proofId: "gibf" },
-      { name: "SQL", proofId: "gibf" },
+      { name: "SQL (multi-table)", href: gh("Logestic_operations") },
+      { name: "PySpark & Databricks", href: gh("Texas_Beverage_Revenue-_Network-") },
+      { name: "Spark Streaming & GraphFrames", href: gh("Texas_Beverage_Revenue-_Network-") },
+    ],
+  },
+  {
+    group: "Backend & deployment",
+    skills: [
+      { name: "FastAPI", proofId: "complianceguard" },
+      { name: "Flask", href: gh("clinic-wait") },
+      { name: "Docker & Render", proofId: "complianceguard" },
+      { name: "pytest", proofId: "complianceguard" },
+      { name: "GitHub Actions", href: gh("Lexis-Talk") },
+      { name: "Twilio SMS", href: gh("clinic-wait") },
+    ],
+  },
+  {
+    group: "Frontend",
+    skills: [
+      { name: "TypeScript", proofId: "complianceguard" },
+      { name: "React", proofId: "complianceguard" },
+      { name: "Gradio", href: gh("Lexis-Talk") },
     ],
   },
   {
@@ -372,15 +524,9 @@ export const skillGroups: SkillGroup[] = [
       { name: "Team leadership", proofId: "gibf" },
     ],
   },
-  {
-    group: "Frontend",
-    skills: [
-      { name: "TypeScript", proofId: "lexitalk" },
-      { name: "React", proofId: "lexitalk" },
-    ],
-  },
 ];
-// ---------- CERTIFICATIONS ----------
+
+// ---------- 06 CERTIFICATIONS ----------
 export const certifications: Certification[] = [
   {
     issuer: "Anthropic · CodePath",
@@ -403,21 +549,13 @@ export const certifications: Certification[] = [
   },
 ];
 
-// ---------- ABOUT: experience + key facts ----------
-export const experience: Job[] = [
-  { company: "NAN Technology", role: "QA/QC Analyst", dates: "2026 – Present" },
-  { company: "Ardent Privacy", role: "Forward Deployed Engineer", dates: "Jun 2025 – Nov 2026" },
-  { company: "Worldient LLC", role: "Agentic AI Engineer Intern", dates: "Jun 2025 – Nov 2025" },
-  { company: "GIBF Associates", role: "Senior Data Analyst", dates: "Dec 2022 – Jul 2024" },
-];
-
+// ---------- 07 ABOUT: key facts ----------
 export const keyFacts = [
-  { label: "Based in", value: "{location}" },
-  { label: "Role", value: "{current title}" },
+  { label: "Based in", value: "New York or San Francisco" },
+  { label: "Role", value: "Forward Deployed Engineer" },
   { label: "Education", value: "MS Data Science, UMBC, 2026" },
   { label: "Focus", value: "Agents, RAG, evals" },
 ];
-
 // ---------- LEXITALK SYSTEM DIAGRAM (hero) ----------
 export type PipelineNode = {
   id: string;

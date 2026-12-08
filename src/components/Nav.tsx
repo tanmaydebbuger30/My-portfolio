@@ -4,10 +4,11 @@ import "./Nav.css";
 
 // The section links. Each href "#work" jumps to the element with id="work".
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#work" },
+  { label: "Skills", href: "/#skills" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Nav() {

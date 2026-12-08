@@ -9,6 +9,8 @@ import Skills from "../components/Skills";   // add back after Step 10
 import Certifications from "../components/Certifications";
 import About from "../components/About";
 import Contact from "../components/Contact";
+import Experience from "../components/Experience";
+
 
 export default function Home() {
   // Arriving from a case study via "/#work"? Scroll to that section.
@@ -22,6 +24,7 @@ export default function Home() {
     <main>
       <Hero />
       <SystemDiagram />
+      <Experience />
       <Systems />
       <WhatIWorkOn />
       <HowIWork />
