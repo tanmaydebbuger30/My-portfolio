@@ -15,7 +15,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="container nav__inner">
-        <a href="#top" className="nav__name">
+        <a href="#nav" className="nav__name">
           {profile.name}
         </a>
 

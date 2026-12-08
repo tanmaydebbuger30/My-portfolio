@@ -18,8 +18,7 @@ function isUrl(value?: string) {
 
 export default function Systems() {
   // The featured project lives in the LiveDemo card, so the rows skip it
-  const rows = projects.filter((p) => !p.featured);
-
+  const rows = projects.filter((p) => !p.featured && p.kind !== "work")
   return (
     <section id="work" className="systems container">
       <p className="eyebrow">01 · Systems</p>
