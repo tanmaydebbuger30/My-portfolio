@@ -34,7 +34,7 @@ export default function Contact(){
                 </div>
 
                 <div className="contact__links">
-                    <a href={profile.resumeUrl} download>Resume →</a>
+                    <a href={profile.resumeUrl} download="Tanmay_Pendharkar_Resume.pdf">Resume →</a>        
                     <a href={profile.github} target="_blank" rel="noreferrer">GitHub →</a>
                     <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn →</a>
                 </div>

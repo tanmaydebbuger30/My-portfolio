@@ -27,7 +27,7 @@ export default function Nav() {
               {link.label}
             </a>
           ))}
-          <a href={profile.resumeUrl} className="nav__resume" download>
+            <a href={profile.resumeUrl} className="nav__resume" download="Tanmay_Pendharkar_Resume.pdf">
             Resume ↓
           </a>
         </nav>

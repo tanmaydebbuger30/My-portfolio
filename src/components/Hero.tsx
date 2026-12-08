@@ -22,7 +22,7 @@ export default function Hero() {
         <a href="#work" className="btn btn--primary">
           See my work
         </a>
-        <a href={profile.resumeUrl} className="btn" download>
+        <a href={profile.resumeUrl} className="btn" download="Tanmay_Pendharkar_Resume.pdf">
           Résumé
         </a>
       </div>
