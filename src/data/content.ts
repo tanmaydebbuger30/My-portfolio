@@ -70,6 +70,7 @@ export const profile = {
   github: "https://github.com/tanmaydebbuger30",
   linkedin: "https://www.linkedin.com/in/tanmaypendharkar",
   resumeUrl: "/resume.pdf",
+  photo:"/headshot.jpeg",
   now: "{one line: what you're building right now}",
   bio: [
     "I'm a forward deployed engineer who turns customer problems into production ML and LLM systems, from the first discovery call to deployment.",

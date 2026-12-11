@@ -1,6 +1,7 @@
-// Nav.tsx: the top bar. Your name on the left, section links and resume on the right.
+// Nav.tsx: the top bar. Your name on the left, section links, social icons and resume on the right.
 import { Link } from "react-router-dom";
 import { profile } from "../data/content";
+import SocialLinks from "./SocialLinks";
 import "./Nav.css";
 
 // The section links. "/#work" goes to the homepage, then jumps to id="work".
@@ -26,12 +27,15 @@ export default function Nav() {
         </Link>
 
         <nav className="nav__links" aria-label="Main">
-          {/* .map() returns one <a> per link; "key" must be unique */}
           {links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
+
+          {/* GitHub + LinkedIn icon buttons */}
+          <SocialLinks />
+
           <a href={profile.resumeUrl} className="nav__resume" download="Tanmay_Pendharkar_Resume.pdf">
             Resume ↓
           </a>

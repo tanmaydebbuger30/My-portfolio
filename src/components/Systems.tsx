@@ -21,7 +21,7 @@ export default function Systems() {
   const rows = projects.filter((p) => !p.featured && p.kind !== "work")
   return (
     <section id="work" className="systems container">
-      <p className="eyebrow">02 · Systems</p>
+      <p className="eyebrow">02 · Projects</p>
       <h2 className="systems__title">Systems I've built and shipped by own.</h2>
 
       <LiveDemo />

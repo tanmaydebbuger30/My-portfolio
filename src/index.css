@@ -74,3 +74,42 @@ html {
 section {
   scroll-margin-top: 80px;
 }
+
+/* ---------- Social icon links ---------- */
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.social:hover {
+  color: var(--accent);
+}
+
+/* Square icon buttons in the nav */
+.social--icon {
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  border-radius: var(--radius);
+}
+
+.social--icon:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* Icon + label pills in Contact */
+.social--labelled {
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.social--labelled:hover {
+  border-color: var(--accent);
+}
