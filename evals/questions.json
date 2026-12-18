@@ -167,6 +167,18 @@
       "expect": [
         "project-complianceguard"
       ]
+    },
+    {
+      "q": "Tell me his top 3 achievements",
+      "expect": [
+        "achievements"
+      ]
+    },
+    {
+      "q": "What is he most proud of?",
+      "expect": [
+        "achievements"
+      ]
     }
   ],
   "must_refuse": [

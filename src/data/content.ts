@@ -171,6 +171,23 @@ export const impactStrip = [
   { value: "$100K+", label: "Incremental revenue", company: "GIBF Associates" },
   { value: "80%", label: "Client retention, 50+ accounts", company: "GIBF Associates" },
 ];
+// Tanmay's own pick of his top 3 achievements (the chatbot repeats these, in this order).
+// Wording comes straight from the Experience bullets.
+export const topAchievements: { where: string; text: string }[] = [
+  {
+    where: "GIBF Associates",
+    text: "$100K+ incremental revenue and 80% client retention across 50+ accounts, leading India and Africa trade analytics.",
+  },
+  {
+    where: "Worldient LLC",
+    text: "40% less manual processing across 1,000+ enterprise document workflows, owning a RAG pipeline end to end into production.",
+  },
+  {
+    where: "Ardent Privacy",
+    text: "25% more faulty LLM outputs caught across 10,000+ records, owning the LLM evaluation pipeline end to end.",
+  },
+];
+
 // ---------- 02 PROJECTS (+ work case studies, marked kind: "work") ----------
 export const projects: Project[] = [
   {

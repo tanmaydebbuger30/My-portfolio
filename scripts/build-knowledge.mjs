@@ -81,6 +81,17 @@ add(
   )
 );
 
+// Top achievements: Tanmay's own ranking
+add(
+  "achievements",
+  "Top achievements",
+  "/#experience",
+  lines(
+    "Tanmay's top 3 achievements, in his own order (best first):",
+    (c.topAchievements ?? []).map((a, i) => `${i + 1}. ${a.where}: ${a.text}`)
+  )
+);
+
 // 4. Experience: one passage per job
 for (const job of c.experience) {
   add(
