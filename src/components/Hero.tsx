@@ -24,7 +24,7 @@ export default function Hero() {
           See my work
         </a>
         <a href={profile.resumeUrl} className="btn" download="Tanmay_Pendharkar_Resume.pdf">
-          Résumé
+          Resume
         </a>
       </div>
 

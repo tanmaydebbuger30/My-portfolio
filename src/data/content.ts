@@ -38,6 +38,7 @@ export type Project = {
   demoDescription?: string;   // longer text for the showcase card
   screenshot?: string;        // must match the file in /public exactly
   caseStudy?: CaseStudy;      // if present, the row becomes clickable
+  metrics?: { value: string; label: string }[]; // up to 2 headline numbers, shown as cards
 };
 
 export type Certification = {
@@ -56,6 +57,8 @@ export type Job = {
   bullets: string[];       // 2-4 things you actually did
   tags: string[];          // tools used in THIS job
   caseStudyId?: string;    // id of a work case study in `projects`, if any
+  metrics?: { value: string; label: string }[]; // up to 2 headline numbers
+  openByDefault?: boolean;  // true = this row starts expanded
 };
 
 // ---------- SITE-WIDE INFO ----------
@@ -71,7 +74,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/tanmaypendharkar",
   resumeUrl: "/resume.pdf",
   photo:"/headshot.jpeg",
-  now: "{one line: what you're building right now}",
+  now: "Designing a multi-agent Jira ticket solver: agents pick up a ticket, work out the fix, and loop in a human reviewer before anything risky ships.",
   bio: [
     "I'm a forward deployed engineer who turns customer problems into production ML and LLM systems, from the first discovery call to deployment.",
     "At Ardent Privacy I built evaluation and data integrations for three enterprise clients. At Worldient I put a RAG pipeline into production. On my own, I've shipped two live RAG products as the sole engineer.",
@@ -97,6 +100,10 @@ export const experience: Job[] = [
       "Keep regulated test data audit-ready for EPA and TNI submissions by cross-checking records across 3 LIMS stages.",
     ],
     tags: ["LIMS", "Data QA", "EPA · TNI"],
+    metrics: [
+      { value: "3", label: "LIMS stages cross-checked" },
+      { value: "EPA · TNI", label: "Audit-ready submissions" },
+    ],
   },
   {
     company: "Ardent Privacy",
@@ -111,7 +118,12 @@ export const experience: Job[] = [
       "Presented compliance automation architecture to enterprise prospects through 3 technical demo decks and video walkthroughs.",
     ],
     tags: ["LLM evaluation", "REST APIs", "AWS Glue", "Redshift", "Python"],
+    metrics: [
+      { value: "25%", label: "More faulty LLM outputs caught" },
+      { value: "10,000+", label: "Records evaluated" },
+    ],
     caseStudyId: "data-discovery",
+    openByDefault: true,
   },
   {
     company: "Worldient LLC",
@@ -125,6 +137,10 @@ export const experience: Job[] = [
       "Rolled out 2 recurring automations to 10–15 teammates, including calendar reminders for key dates found in documents.",
     ],
     tags: ["RAG", "LangGraph", "PaddleOCR", "pytest", "GitHub Actions"],
+    metrics: [
+      { value: "40%", label: "Less manual processing" },
+      { value: "1,000+", label: "Document workflows" },
+    ],
   },
   {
     company: "GIBF Associates",
@@ -137,10 +153,21 @@ export const experience: Job[] = [
       "Mentored 4 interns to independent delivery by reviewing their technical work and setting team standards.",
     ],
     tags: ["SQL", "Data modeling", "Analytics", "Stakeholder management"],
+    metrics: [
+      { value: "$100K+", label: "Incremental revenue" },
+      { value: "80%", label: "Client retention, 50+ accounts" },
+    ],
     caseStudyId: "gibf",
   },
 ];
 
+// The 4 headline numbers shown in a strip above the Experience rows
+export const impactStrip = [
+  { value: "25%", label: "More faulty LLM outputs caught", company: "Ardent Privacy" },
+  { value: "40%", label: "Less manual processing", company: "Worldient LLC" },
+  { value: "$100K+", label: "Incremental revenue", company: "GIBF Associates" },
+  { value: "80%", label: "Client retention, 50+ accounts", company: "GIBF Associates" },
+];
 // ---------- 02 PROJECTS (+ work case studies, marked kind: "work") ----------
 export const projects: Project[] = [
   {
@@ -229,6 +256,10 @@ export const projects: Project[] = [
     status: "Under Maintenance",
     statusNote: "v2 rebuild in progress",
     links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/Lexis-Talk" }],
+    metrics: [
+      { value: "8s → 5s", label: "Voice response time" },
+      { value: "2,500", label: "Labelled legal passages for fine-tuning" },
+    ],
     caseStudy: {
       lead:
         "LexiTalk helps people who don't read English legal text understand what actually changed in US law, answering in their own language by voice or text.",
@@ -254,7 +285,12 @@ export const projects: Project[] = [
             "Next: an eval rubric with LLM-as-judge and human review, traced in Langfuse.",
           ],
         },
-        { heading: "What broke and how I fixed it", body: ["{A real problem from building LexiTalk, and how you fixed it.}"] },
+        {
+          heading: "What broke and how I fixed it",
+          body: [
+            "Voice answers were too slow: about 8 seconds from question to spoken reply. I cached answers to recent and frequently asked questions and tuned the Whisper speech-to-text step, which brought it down to about 5 seconds.",
+          ],
+        },
       ],
     },
   },
@@ -322,6 +358,11 @@ export const projects: Project[] = [
     status: "Prototype",
     statusNote: "Built for real users",
     links: [{ label: "Code", href: "https://github.com/tanmaydebbuger30/clinic-wait" }],
+    // Projected impact (estimates, not measured yet): labels say so
+    metrics: [
+      { value: "30–45 min", label: "Projected wait saved per visit" },
+      { value: "100+", label: "Urgent care clinics it could serve (projected)" },
+    ],
   },
 
   // ----- Work case studies (shown under Experience, not Projects) -----
@@ -386,7 +427,7 @@ export const projects: Project[] = [
     caseStudy: {
       lead:
         "As Senior Data Analyst at GIBF Associates in Pune, I led India and Africa trade analytics strategy across 50+ client accounts, working with business owners and government stakeholders in each market.",
-      note: "Client names and figures beyond those on my résumé are omitted. This describes the work and my role only.",
+      note: "Client names and figures beyond those on my Resume are omitted. This describes the work and my role only.",
       sections: [
         {
           heading: "The problem",

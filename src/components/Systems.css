@@ -156,3 +156,86 @@
     gap: var(--space-3);
   }
 }
+/* ---------- Whole row clickable (rows with a case study) ---------- */
+.row--link {
+  position: relative;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 200ms ease;
+}
+
+.row--link:hover {
+  background: var(--surface);
+}
+
+/* The title link stretches an invisible layer over the whole row */
+.row__stretch {
+  text-decoration: none;
+  color: inherit;
+}
+
+.row__stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.row--link:hover .row__stretch {
+  color: var(--accent);
+}
+
+/* Other links in the row (Code, live demo) sit above the layer so they still work */
+.row__actions a {
+  position: relative;
+  z-index: 1;
+}
+
+/* "Read the full case study →" as a clear pill */
+.row__more {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  transition: background-color 150ms ease;
+}
+
+.row--link:hover .row__more {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Metric cards in column 4 ---------- */
+.row__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row__tiles {
+  display: grid;
+  gap: 10px;
+}
+
+.row__statusline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.row__statusline span:first-child {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .row__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

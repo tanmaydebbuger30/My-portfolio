@@ -229,3 +229,23 @@ section {
 .stream--meta::after {
   opacity: 1;
 }
+
+/* Every streamed token keeps its highlight until the headline is finished */
+.stream--running .tok--in {
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Slower, softer fade-in per token */
+.tok {
+  transition: opacity 220ms ease, background-color 700ms ease;
+}
+
+/* Make room for the status line so it never overlaps the subline */
+.stream--meta {
+  padding-bottom: 1.6em;
+}
+
+.stream--meta::after {
+  top: auto;
+  bottom: 0;
+}

@@ -22,7 +22,7 @@ export default function Systems() {
   return (
     <section id="work" className="systems container">
       <p className="eyebrow">02 · Projects</p>
-      <h2 className="systems__title">Systems I've built and shipped by own.</h2>
+      <h2 className="systems__title">Things I've built on my own.</h2>
 
       <LiveDemo />
 
@@ -68,7 +68,7 @@ export default function Systems() {
                   </a>
                 ))}
                 {project.caseStudy && (
-                  <span className="row__more">Read the case study →</span>
+                  <span className="row__more">Read the full case study →</span>
                 )}
               </div>
             </div>
@@ -76,19 +76,36 @@ export default function Systems() {
             {/* Column 3: description */}
             <p className="row__summary">{project.summary}</p>
 
-            {/* Column 4: highlights, then the status as the last highlight */}
-            <dl className="row__highlights">
-              {project.highlights.map((h) => (
-                <div key={h.label}>
-                  <dt>{h.label}</dt>
-                  <dd>{h.sub}</dd>
+            {/* Column 4: metric cards (if the project has numbers), else highlights; status last */}
+            {project.metrics && project.metrics.length > 0 ? (
+              <div className="row__right">
+                <div className="row__tiles">
+                  {project.metrics.map((m, i) => (
+                    <div key={m.label} className={`tile ${i === 0 ? "tile--blue" : "tile--coral"}`}>
+                      <span className="tile__value">{m.value}</span>
+                      <span className="tile__label">{m.label}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-              <div>
-                <dt className={statusClass(project.status)}>{project.status}</dt>
-                <dd>{project.statusNote}</dd>
+                <div className="row__statusline">
+                  <span className={statusClass(project.status)}>{project.status}</span>
+                  <span>{project.statusNote}</span>
+                </div>
               </div>
-            </dl>
+            ) : (
+              <dl className="row__highlights">
+                {project.highlights.map((h) => (
+                  <div key={h.label}>
+                    <dt>{h.label}</dt>
+                    <dd>{h.sub}</dd>
+                  </div>
+                ))}
+                <div>
+                  <dt className={statusClass(project.status)}>{project.status}</dt>
+                  <dd>{project.statusNote}</dd>
+                </div>
+              </dl>
+            )}
           </li>
         ))}
       </ol>
