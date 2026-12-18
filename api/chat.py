@@ -26,7 +26,7 @@ TOP_K = 6                 # passages sent to the model
 MIN_SCORE = 2.0           # below this, the question isn't covered by the portfolio
 MAX_TURNS = 6             # conversation turns sent to the model
 MAX_CHARS = 600           # longest question accepted
-MAX_REPLY_TOKENS = 350
+MAX_REPLY_TOKENS = 1200
 RATE_LIMIT = (20, 600)    # 20 questions per 10 minutes per visitor (best effort)
 
 NOT_COVERED = (
@@ -149,6 +149,10 @@ def cited_numbers(text):
     return nums
 
 
+class EmptyReplyError(Exception):
+    """Claude returned no text (e.g. it used up max_tokens before writing anything)."""
+
+
 def answer(messages, debug=False):
     """debug=True adds the retrieved passage ids and Claude's raw reply, to trace any 'not covered'."""
     question = messages[-1]["content"]
@@ -185,6 +189,15 @@ def answer(messages, debug=False):
         messages=convo,
     )
     text = "".join(block.text for block in result.content if getattr(block, "type", "") == "text").strip()
+
+    # Record why Claude stopped and what it sent back (shown with "debug": true)
+    trace["stop_reason"] = getattr(result, "stop_reason", None)
+    trace["blocks"] = [getattr(block, "type", "?") for block in result.content]
+    print("claude stop:", trace["stop_reason"], trace["blocks"])
+
+    # An empty reply is a failure, not a "not covered" answer: report it as an error
+    if not text:
+        raise EmptyReplyError(f"stop_reason={trace['stop_reason']} blocks={trace['blocks']}")
 
     print("raw reply:", text[:300].replace("\n", " "))  # visible in Vercel logs
 
@@ -231,6 +244,9 @@ def error_code(e):
     """A short, safe label for what went wrong, shown in the chat window to help debugging."""
     name = type(e).__name__
     text = str(e).lower()
+    if isinstance(e, EmptyReplyError):
+        stop = str(e).split()[0].replace("stop_reason=", "")
+        return f"empty-reply: {stop}"
     if isinstance(e, ModuleNotFoundError):
         return "package-missing"
     if name == "AuthenticationError" or "api_key" in text or "api key" in text:
