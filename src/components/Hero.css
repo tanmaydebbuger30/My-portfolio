@@ -81,3 +81,21 @@
     border-radius: 50%;
     background: var(--live);
   }
+/* ---------- Headshot ---------- */
+.hero__photo {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .hero__photo {
+    width: 88px;
+    height: 88px;
+  }
+}

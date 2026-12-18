@@ -1,3 +1,4 @@
+import useReveal from "../hooks/useReveal";
 // Home.tsx: the homepage, every section in order.
 import { useEffect } from "react";
 import Hero from "../components/Hero";
@@ -13,6 +14,7 @@ import Experience from "../components/Experience";
 
 
 export default function Home() {
+  useReveal();
   // Arriving from a case study via "/#work"? Scroll to that section.
   useEffect(() => {
     if (window.location.hash) {

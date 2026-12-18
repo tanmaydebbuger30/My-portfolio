@@ -1,49 +1,65 @@
+// Contact.tsx: closing call to action. Text on the left, photo on the right, footer below.
 import { useState } from "react";
-import {profile} from "../data/content";
-
+import { profile } from "../data/content";
+import SocialLinks from "./SocialLinks";
 import "./Contact.css";
 
+export default function Contact() {
+  // "copied" flips to true for 2 seconds after the Copy button is clicked
+  const [copied, setCopied] = useState(false);
 
-export default function Contact(){
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(profile.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
-    const [copied, setCopied] = useState(false);
+  return (
+    <section id="contact" className="contact">
+      <div className="container contact__grid">
+        {/* Left: the text */}
+        <div>
+          <p className="eyebrow">05 · Contact</p>
+          <h2 className="contact__title">Let's build something real.</h2>
+          <p className="contact__lead">
+            Open to Forward Deployed, Applied AI and AI Engineer roles. Based in {profile.location}.
+         </p>
 
-    function copyEmail(){
-        navigator.clipboard.writeText(profile.email);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+          <div className="contact__email">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <button type="button" className="contact__copy" onClick={copyEmail}>
+              {copied ? "Copied ✓" : "Copy"}
+            </button>
+          </div>
 
-    }
+          <div className="contact__links">
+            <SocialLinks variant="labelled" />
+            <a
+              href={profile.resumeUrl}
+              download="Tanmay_Pendharkar_Resume.pdf"
+              className="social social--labelled"
+            >
+              Resume ↓
+            </a>
+          </div>
+        </div>
 
-    return(
-        <>
-            <section id = "contact" className="contact container">
-                <p className="eyebrow">05 · Contact</p>
-                <h2 className="contact_title"> Let's build something real.</h2>
-                <p className="contact__lead">
-                    Open to Forward Deployed, Applied AI and AI Engineer roles. Based in {profile.location}.
-                </p>
+        {/* Right: the photo (onlows if profile.photo is set) */}
+        {profile.photo && (
+          <img
+            src={profile.photo}
+            alt="Tanmay Pendharkar"
+            className="contact__photo"
+            width={220}
+            height={220}
+          />
+        )}
+      </div>
 
-                <div className="contact__email">
-                    <a href ={`mailto:${profile.email}` }>{profile.email}</a>
-                    <button type = "button" onClick={copyEmail} className ="contact__copy">
-                        {/* ternary: condition ? if-true : if-false */}
-                        {copied ? "Copied ✓" : "Copy"}
-                    </button>
-
-                </div>
-
-                <div className="contact__links">
-                    <a href={profile.resumeUrl} download="Tanmay_Pendharkar_Resume.pdf">Resume →</a>        
-                    <a href={profile.github} target="_blank" rel="noreferrer">GitHub →</a>
-                    <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn →</a>
-                </div>
-            </section>
-            <footer className="footer container">
-                {/* getFullYear() keeps the year current automatically */}
-                <span>© {new Date().getFullYear()} {profile.name}</span>
-                <span>Built with React, TypeScript and Vercel</span>
-            </footer>
-        </>
-    );
+      <footer className="container footer">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>Built with React, TypeScript and Vercel</span>
+      </footer>
+    </section>
+  );
 }

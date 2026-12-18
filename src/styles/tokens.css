@@ -3,65 +3,56 @@
    Components use the names (var(--ink)), never raw hex codes. */
 
    :root {
-    /* ---------- Colors: light theme (default) ---------- */
-    --paper: #f7f7fb;        /* page background (cool off-white) */
-    --surface: #ffffff;      /* cards */
-    --ink: #16162a;          /* main text (deep indigo-black) */
-    --muted: #62627a;        /* secondary text */
-    --rule: #e2e2ee;         /* borders and dividers */
-    --accent: #4f46e5;       /* indigo: links, labels, highlights */
-    --on-accent: #ffffff;    /* text placed ON an accent background */
-    --live: #4d7c0f;         /* lime (darker in light mode so it stays readable) */
-  
-    /* How I Work: one color per step, tuned to the palette */
-    --step-1: #4f46e5; /* indigo  */
-    --step-2: #7c3aed; /* violet  */
-    --step-3: #4d7c0f; /* lime    */
-    --step-4: #0e7490; /* teal    */
-    --step-5: #db2777; /* pink    */
-  
-    /* ---------- Fonts ---------- */
-    --font-serif: "Source Serif 4", Georgia, serif;
-    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  
-    /* ---------- Type scale ---------- */
-    --text-xs: 0.75rem;
-    --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lg: 1.25rem;
-    --text-xl: 2.5rem;
-    --text-hero: clamp(2.5rem, 6vw, 4rem);
-  
-    /* ---------- Spacing (8px grid) ---------- */
-    --space-1: 0.5rem;
-    --space-2: 1rem;
-    --space-3: 1.5rem;
-    --space-4: 2rem;
-    --space-6: 3rem;
-    --space-12: 6rem;
-  
-    /* ---------- Layout ---------- */
-    --max-width: 1080px;
-    --radius: 8px;
+    /* tokens.css: palette "Sky and coral". Light-only, so it looks the same for every visitor.
+   Every color, font and spacing value is defined ONCE here. */
+
+  color-scheme: light;
+
+  /* ---------- Colors ---------- */
+  --paper: #f5f9ff;        /* page background (airy blue-white) */
+  --surface: #ffffff;      /* cards */
+  --ink: #0f1e3a;          /* main text (deep navy) */
+  --muted: #5a6b88;        /* secondary text */
+  --rule: #dfe8f5;         /* borders and dividers */
+  --accent: #2563eb;       /* sky blue: links, labels, buttons */
+  --on-accent: #ffffff;    /* text on blue buttons */
+  --pop: #f97362;          /* coral: highlights and small accents */
+  --pop-text: #d9472f;     /* darker coral, readable as text */
+  --live: #0f9d76;         /* green for "Live" status */
+
+  /* How I Work: one color per step */
+  --step-1: #2563eb;
+  --step-2: #0891b2;
+  --step-3: #d9472f;
+  --step-4: #0f9d76;
+  --step-5: #7c3aed;
+
+  /* ---------- Fonts ---------- */
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ---------- Type scale ---------- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2.5rem;
+  --text-hero: clamp(2.5rem, 6vw, 4rem);
+
+  /* ---------- Spacing (8px grid) ---------- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-12: 6rem;
+
+  /* ---------- Layout ---------- */
+  --max-width: 1080px;
+  --radius: 8px;
+
   }
   
-  /* ---------- Dark theme (automatic when the visitor's computer is in dark mode) ---------- */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0e0e1a;
-      --surface: #151527;
-      --ink: #ececf7;
-      --muted: #9696b0;
-      --rule: #24243a;
-      --accent: #818cf8;     /* lighter indigo so it glows on dark */
-      --on-accent: #0e0e1a;  /* dark text on the light-indigo buttons */
-      --live: #a3e635;       /* bright lime */
   
-      --step-1: #818cf8;
-      --step-2: #a78bfa;
-      --step-3: #a3e635;
-      --step-4: #22d3ee;
-      --step-5: #f472b6;
-    }
-  }
+  

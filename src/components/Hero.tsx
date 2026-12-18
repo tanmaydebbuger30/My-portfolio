@@ -1,3 +1,4 @@
+import StreamingHeadline from "./StreamingHeadline";
 // Hero.tsx: the first screen. Label, headline, sub-line, stat chips, buttons, "Now" line.
 import { profile, heroStats } from "../data/content";
 import "./Hero.css";
@@ -8,7 +9,7 @@ export default function Hero() {
       <p className="eyebrow">{profile.eyebrow}</p>
 
       {/* Big serif headline, then a smaller muted line under it */}
-      <h1 className="hero__headline">{profile.headline}</h1>
+      <StreamingHeadline className="hero__headline" text={profile.headline} />
       <p className="hero__sub">{profile.subheadline}</p>
 
       {/* Stat chips, built from the heroStats array in content.ts */}
