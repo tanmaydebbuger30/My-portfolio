@@ -224,7 +224,7 @@ def error_code(e):
         return "cannot-reach-claude"
     if isinstance(e, FileNotFoundError):
         return "knowledge-missing"
-    return "server-error"
+    return f"server-error: {name} {getattr(e, 'status_code', '')}".strip()
 
 
 class handler(BaseHTTPRequestHandler):
