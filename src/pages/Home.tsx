@@ -2,6 +2,7 @@ import useReveal from "../hooks/useReveal";
 // Home.tsx: the homepage, every section in order.
 import { useEffect } from "react";
 import Hero from "../components/Hero";
+import CurrentlyBuilding from "../components/CurrentlyBuilding";
 import SystemDiagram from "../components/SystemDiagram";
 import Systems from "../components/Systems";
 import WhatIWorkOn from "../components/WhatIWorkOn";
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <CurrentlyBuilding />
       <SystemDiagram />
       <Experience />
       <Systems />

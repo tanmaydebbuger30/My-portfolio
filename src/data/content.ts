@@ -9,7 +9,8 @@ export type Status =
   | "POC"
   | "Under Maintenance"
   | "Confidential"
-  | "Client engagement";
+  | "Client engagement"
+  | "Designing";
 
 export type Highlight = {
   label: string; // bold line, e.g. "Real-time"
@@ -39,6 +40,7 @@ export type Project = {
   screenshot?: string;        // must match the file in /public exactly
   caseStudy?: CaseStudy;      // if present, the row becomes clickable
   metrics?: { value: string; label: string }[]; // up to 2 headline numbers, shown as cards
+  visual?: "jira-board";     // extra animated visual on the case study page
 };
 
 export type Certification = {
@@ -363,6 +365,57 @@ export const projects: Project[] = [
       { value: "30–45 min", label: "Projected wait saved per visit" },
       { value: "100+", label: "Urgent care clinics it could serve (projected)" },
     ],
+  },
+
+  {
+    id: "jira-solver",
+    category: "Agents · Human-in-the-loop",
+    title: "Jira Ticket Solver",
+    tags: ["LangGraph", "Multi-agent", "Jira API", "Slack", "Langfuse"],
+    summary:
+      "A multi-agent system that picks up a Jira ticket, finds the context, proposes and tests a fix, and asks a human reviewer before anything risky ships.",
+    highlights: [
+      { label: "Multi-agent", sub: "Triage, context, fix, verify" },
+      { label: "Risk gate", sub: "Human review when it matters" },
+    ],
+    status: "Designing",
+    statusNote: "Architecture in progress",
+    links: [],
+    visual: "jira-board",
+    caseStudy: {
+      lead:
+        "I'm designing a system where AI agents work Jira tickets end to end, with a human reviewer in the loop for anything risky. This page shows the design; the build comes next.",
+      note:
+        "This project is in design. The board below plays an example ticket to show how it will work; it is not output from a running system.",
+      sections: [
+        {
+          heading: "The problem",
+          body: [
+            "Engineering teams lose hours to tickets that are well understood but slow to do: reproduce the issue, find the code, write the fix, run the tests, update the ticket. An AI that does all of that unsupervised is risky; one that needs a human at every step saves nothing.",
+          ],
+        },
+        {
+          heading: "The design",
+          body: [
+            "A LangGraph orchestrator holds the ticket's state and hands it to specialist agents: triage (type, priority, scope), context (code, docs and related tickets), fix (plan and patch) and verify (tests in a sandbox).",
+            "Every step is traced in Langfuse, so any decision can be replayed and inspected.",
+          ],
+        },
+        {
+          heading: "The risk gate",
+          body: [
+            "Before anything ships, a risk gate weighs the agents' confidence and the change's blast radius. Small, well-tested changes ship on their own; anything touching sensitive areas goes to a human reviewer, who gets a notification.",
+            "The reviewer can approve, or send it back with notes. A ticket that is sent back returns to the fix agent with those notes and goes through verification again.",
+          ],
+        },
+        {
+          heading: "How I'll measure it",
+          body: [
+            "Share of tickets resolved without rework, how often reviewers agree with the risk gate, time from ticket to merged fix, and cost per ticket. I'll publish these once it runs on real tickets.",
+          ],
+        },
+      ],
+    },
   },
 
   // ----- Work case studies (shown under Experience, not Projects) -----

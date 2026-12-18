@@ -1,0 +1,270 @@
+/* JiraBoard.css: animated board + architecture for the Jira Ticket Solver case study */
+.jb {
+  margin: var(--space-6) 0;
+}
+
+.jb__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.jb__head--arch {
+  margin-top: var(--space-6);
+}
+
+.jb__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.jb__example {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: color-mix(in srgb, var(--pop) 14%, transparent);
+  color: var(--pop-text);
+}
+
+/* ---------- Buttons ---------- */
+.jb__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.jb__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.jb__btn span {
+  font-size: 11px;
+  color: var(--pop);
+}
+
+.jb__btn:hover {
+  border-color: var(--accent);
+}
+
+.jb__btn--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.jb__btn--on span {
+  color: var(--on-accent);
+}
+
+/* ---------- Board ---------- */
+.jb__board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jb__col {
+  min-height: 132px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  border: 1px solid var(--rule);
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+
+.jb__col--on {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--surface));
+}
+
+.jb__colname {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.jb__agent {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.jb__card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 8%, transparent);
+  animation: jb-pop 300ms ease both;
+}
+
+.jb__key {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.jb__waiting {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: color-mix(in srgb, #f59e0b 18%, var(--surface));
+  color: #92400e;
+}
+
+/* ---------- Agent log ---------- */
+.jb__log {
+  min-height: 160px;
+  margin-top: var(--space-2);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #dfe8f5;
+}
+
+.jb__line {
+  animation: jb-pop 250ms ease both;
+}
+
+.jb__log-empty {
+  color: #9fb3d4;
+}
+
+@keyframes jb-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Architecture ---------- */
+.jb__canvas {
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.jb__canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.jb__edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  opacity: 0.7;
+  transition: opacity 250ms ease;
+}
+
+.jb__arrowhead {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.jb-node {
+  transition: opacity 250ms ease;
+}
+
+.jb-node rect {
+  stroke-width: 1;
+}
+
+.jb-node text {
+  font-family: var(--font-sans);
+}
+
+.jb-node__title {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.jb-node__sub {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.jb-node--io rect    { fill: var(--paper); stroke: var(--rule); }
+.jb-node--orch rect  { fill: color-mix(in srgb, var(--step-2) 12%, var(--surface)); stroke: color-mix(in srgb, var(--step-2) 50%, var(--surface)); }
+.jb-node--agent rect { fill: color-mix(in srgb, var(--accent) 9%, var(--surface)); stroke: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+.jb-node--gate rect  { fill: color-mix(in srgb, #f59e0b 16%, var(--surface)); stroke: #f59e0b; }
+.jb-node--ok rect    { fill: color-mix(in srgb, var(--live) 12%, var(--surface)); stroke: color-mix(in srgb, var(--live) 50%, var(--surface)); }
+.jb-node--human rect { fill: color-mix(in srgb, var(--pop) 14%, var(--surface)); stroke: var(--pop); }
+.jb-node--trace rect { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
+
+.jb-dim {
+  opacity: 0.15;
+}
+
+.jb__note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ---------- Phones: board becomes a list ---------- */
+@media (max-width: 720px) {
+  .jb__board {
+    grid-template-columns: 1fr;
+  }
+  .jb__col {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    column-gap: 10px;
+  }
+  .jb__agent {
+    margin-bottom: 0;
+  }
+  .jb__card {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb__card,
+  .jb__line {
+    animation: none;
+  }
+  .jb__col,
+  .jb-node,
+  .jb__edge,
+  .jb__btn {
+    transition: none;
+  }
+}

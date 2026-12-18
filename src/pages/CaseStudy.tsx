@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/content";
+import JiraBoard from "../components/JiraBoard";
 import "./CaseStudy.css";
 
 export default function CaseStudy() {
@@ -60,6 +61,9 @@ export default function CaseStudy() {
             <dd>{project.statusNote}</dd>
           </div>
         </dl>
+
+        {/* Extra animated visual for projects that have one */}
+        {project.visual === "jira-board" && <JiraBoard />}
 
         {study.sections.map((section) => (
           <section key={section.heading} className="cs__section">

@@ -99,3 +99,18 @@
     height: 88px;
   }
 }
+
+/* The "Now" line is a link down to the Currently building section */
+a.hero__now {
+  width: fit-content;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+a.hero__now:hover {
+  color: var(--accent);
+}
+
+.hero__now-arrow {
+  color: var(--accent);
+}

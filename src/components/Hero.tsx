@@ -28,10 +28,10 @@ export default function Hero() {
         </a>
       </div>
 
-      <p className="hero__now">
+      <a href="#building" className="hero__now">
         <span className="hero__dot" aria-hidden="true" />
-        Now: {profile.now}
-      </p>
+        Now: {profile.now} <span className="hero__now-arrow">↓</span>
+      </a>
     </section>
   );
 }
