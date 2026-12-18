@@ -77,7 +77,8 @@ export default function ChatWidget() {
         body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "The assistant is unavailable right now.");
+      // Server errors include a short code (e.g. "missing-or-invalid-key") to make problems easy to spot
+      if (!res.ok) throw new Error((data.error || "The assistant is unavailable right now.") + (data.code ? ` (${data.code})` : ""));
       setMessages([...next, { role: "assistant", content: data.reply, sources: data.sources, covered: data.covered }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "The assistant is unavailable right now.");

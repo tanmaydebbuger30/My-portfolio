@@ -2,6 +2,7 @@
 #
 # Request:  {"messages": [{"role": "user" | "assistant", "content": "..."}, ...]}
 # Response: {"reply": "...", "sources": [{"title": "...", "url": "..."}], "covered": true | false}
+# Uses Claude (Anthropic). Set ANTHROPIC_API_KEY in Vercel; optional ANTHROPIC_MODEL.
 #
 # How it stays accurate (no hallucination, no invented stories):
 #  1. Knowledge = api/knowledge.json only, built from the site's own content.ts.
@@ -19,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, "knowledge.json"), encoding="utf-8") as f:
     CHUNKS = json.load(f)["chunks"]
 
-MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")
 TOP_K = 6                 # passages sent to the model
 MIN_SCORE = 2.0           # below this, the question isn't covered by the portfolio
 MAX_TURNS = 6             # conversation turns sent to the model
@@ -147,20 +148,22 @@ def answer(messages):
         return {"reply": NOT_COVERED, "sources": [], "covered": False}
 
     passages = "\n\n".join(f"[S{i + 1}] {c['title']}\n{c['text']}" for i, (_, c) in enumerate(hits))
-    from openai import OpenAI  # imported here so the eval script can load this file without the package
+    import anthropic  # imported here so the eval script can load this file without the package
 
-    client = OpenAI()  # reads OPENAI_API_KEY
-    result = client.chat.completions.create(
+    # The conversation sent to Claude must start with a visitor message
+    convo = messages[-MAX_TURNS:]
+    while convo and convo[0]["role"] != "user":
+        convo = convo[1:]
+
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    result = client.messages.create(
         model=MODEL,
-        temperature=0,
         max_tokens=MAX_REPLY_TOKENS,
-        messages=[
-            {"role": "system", "content": SYSTEM},
-            {"role": "system", "content": "PASSAGES:\n\n" + passages},
-            *messages[-MAX_TURNS:],
-        ],
+        temperature=0,
+        system=SYSTEM + "\n\nPASSAGES:\n\n" + passages,
+        messages=convo,
     )
-    text = (result.choices[0].message.content or "").strip()
+    text = "".join(block.text for block in result.content if getattr(block, "type", "") == "text").strip()
 
     # Check the citations: they must point at passages we actually sent
     cited = [int(n) for n in CITE.findall(text) if 1 <= int(n) <= len(hits)]
@@ -201,6 +204,29 @@ def clean_messages(raw):
     return out[-MAX_TURNS:]
 
 
+def error_code(e):
+    """A short, safe label for what went wrong, shown in the chat window to help debugging."""
+    name = type(e).__name__
+    text = str(e).lower()
+    if isinstance(e, ModuleNotFoundError):
+        return "package-missing"
+    if name == "AuthenticationError" or "api_key" in text or "api key" in text:
+        return "missing-or-invalid-key"
+    if name == "PermissionDeniedError":
+        return "key-not-allowed"
+    if name == "NotFoundError" or "model" in text and "not found" in text:
+        return "model-not-found"
+    if "credit" in text or "billing" in text or "quota" in text:
+        return "no-credit"
+    if name == "RateLimitError":
+        return "rate-limited"
+    if name in ("APIConnectionError", "APITimeoutError"):
+        return "cannot-reach-claude"
+    if isinstance(e, FileNotFoundError):
+        return "knowledge-missing"
+    return "server-error"
+
+
 class handler(BaseHTTPRequestHandler):
     def _send(self, status, payload):
         body = json.dumps(payload).encode("utf-8")
@@ -222,9 +248,9 @@ class handler(BaseHTTPRequestHandler):
             if not messages or messages[-1]["role"] != "user":
                 return self._send(400, {"error": "Send a question."})
             return self._send(200, answer(messages))
-        except Exception as e:  # never leak details to the browser
+        except Exception as e:  # never leak details to the browser, only a short code
             print("chat error:", repr(e))
-            return self._send(500, {"error": "The assistant is unavailable right now."})
+            return self._send(500, {"error": "The assistant is unavailable right now.", "code": error_code(e)})
 
     def do_GET(self):
         self._send(405, {"error": "Use POST."})
