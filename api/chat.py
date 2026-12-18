@@ -159,7 +159,7 @@ def answer(messages):
     result = client.messages.create(
         model=MODEL,
         max_tokens=MAX_REPLY_TOKENS,
-        temperature=0,
+        # temperature=0,
         system=SYSTEM + "\n\nPASSAGES:\n\n" + passages,
         messages=convo,
     )
