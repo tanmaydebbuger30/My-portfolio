@@ -148,6 +148,25 @@
         "project-data-discovery",
         "job-ardent-privacy"
       ]
+    },
+    {
+      "q": "What did he do at Worldient?",
+      "expect": [
+        "job-worldient-llc"
+      ]
+    },
+    {
+      "q": "What did he do at GIBF Associates?",
+      "expect": [
+        "job-gibf-associates",
+        "project-gibf"
+      ]
+    },
+    {
+      "q": "Which of his projects are live?",
+      "expect": [
+        "project-complianceguard"
+      ]
     }
   ],
   "must_refuse": [

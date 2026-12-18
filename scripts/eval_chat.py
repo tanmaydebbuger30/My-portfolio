@@ -50,7 +50,7 @@ def offline():
 def ask(base, question):
     req = urllib.request.Request(
         base.rstrip("/") + "/api/chat",
-        data=json.dumps({"messages": [{"role": "user", "content": question}]}).encode(),
+        data=json.dumps({"messages": [{"role": "user", "content": question}], "debug": True}).encode(),
         headers={"Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -65,6 +65,8 @@ def live(base):
         ok = r.get("covered") and r.get("sources")
         passed += bool(ok)
         print(f"{'PASS' if ok else 'FAIL'}  {t['q']}\n      {r.get('reply', '')[:160]}")
+        if not ok:
+            print(f"      retrieved: {r.get('debug', {}).get('retrieved')}\n      raw: {str(r.get('debug', {}).get('raw'))[:200]}")
     for q in TESTS["must_refuse"]:
         r = ask(base, q)
         ok = r.get("covered") is False
