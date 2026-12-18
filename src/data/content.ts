@@ -75,6 +75,7 @@ export const profile = {
   github: "https://github.com/tanmaydebbuger30",
   linkedin: "https://www.linkedin.com/in/tanmaypendharkar",
   resumeUrl: "/resume.pdf",
+  bookingUrl: "",  // your Calendly or Cal.com link; the "Let's talk" buttons appear once it starts with http
   photo:"/headshot.jpeg",
   now: "Designing a multi-agent Jira ticket solver: agents pick up a ticket, work out the fix, and loop in a human reviewer before anything risky ships.",
   bio: [

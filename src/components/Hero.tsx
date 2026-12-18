@@ -26,6 +26,10 @@ export default function Hero() {
         <a href={profile.resumeUrl} className="btn" download="Tanmay_Pendharkar_Resume.pdf">
           Resume
         </a>
+        {/* Opens the chat widget (it listens for the "open-chat" event) */}
+        <button type="button" className="btn hero__ask" onClick={() => window.dispatchEvent(new Event("open-chat"))}>
+          Ask my AI assistant
+        </button>
       </div>
 
       <a href="#building" className="hero__now">

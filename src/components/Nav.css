@@ -44,7 +44,20 @@
   
   /* On phones, hide the section links and keep only the résumé button */
   @media (max-width: 640px) {
-    .nav__links a:not(.nav__resume) {
+    .nav__links a:not(.nav__resume):not(.social):not(.nav__talk) {
       display: none;
     }
   }
+
+/* "Let's talk": the one filled button in the nav */
+.nav__talk {
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  font-weight: 500;
+}
+
+.nav__talk:hover {
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
+}

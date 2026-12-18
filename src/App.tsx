@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Nav from "./components/Nav";
 import Home from "./pages/Home";
 import CaseStudy from "./pages/CaseStudy";
+import ChatWidget from "./components/ChatWidget";
 function App() {
   return (
     <>
@@ -11,6 +12,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/work/:id" element={<CaseStudy />} />
       </Routes>
+      <ChatWidget />
     </>
   );
 }

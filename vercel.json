@@ -1,3 +1,14 @@
 {
-    "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/chat.py": {
+      "includeFiles": "api/knowledge.json",
+      "maxDuration": 30
+    }
+  }
 }

@@ -1,0 +1,161 @@
+{
+  "_about": "Test set for the portfolio chatbot. 'expect' = passage ids that must appear in the top 3 retrieved (any one is enough). 'must_refuse' = the bot must say the question isn't covered.",
+  "answerable": [
+    {
+      "q": "What did Tanmay do at Ardent Privacy?",
+      "expect": [
+        "job-ardent-privacy"
+      ]
+    },
+    {
+      "q": "What was his role at Worldient?",
+      "expect": [
+        "job-worldient-llc"
+      ]
+    },
+    {
+      "q": "Tell me about his time at GIBF Associates",
+      "expect": [
+        "job-gibf-associates",
+        "project-gibf"
+      ]
+    },
+    {
+      "q": "Where does he work now?",
+      "expect": [
+        "job-nan-technologies-inc",
+        "about"
+      ]
+    },
+    {
+      "q": "How much revenue did he generate at GIBF?",
+      "expect": [
+        "job-gibf-associates",
+        "project-gibf",
+        "cs-gibf-what-i-did-end-to-end"
+      ]
+    },
+    {
+      "q": "What is ComplianceGuard?",
+      "expect": [
+        "project-complianceguard"
+      ]
+    },
+    {
+      "q": "How did he measure ComplianceGuard's retrieval?",
+      "expect": [
+        "cs-complianceguard-how-i-measured-it"
+      ]
+    },
+    {
+      "q": "What broke while building ComplianceGuard?",
+      "expect": [
+        "cs-complianceguard-what-broke-and-how-i-fixed-it"
+      ]
+    },
+    {
+      "q": "Is there a live demo I can try?",
+      "expect": [
+        "project-complianceguard"
+      ]
+    },
+    {
+      "q": "What is LexiTalk?",
+      "expect": [
+        "project-lexitalk"
+      ]
+    },
+    {
+      "q": "How did he make LexiTalk's voice answers faster?",
+      "expect": [
+        "cs-lexitalk-what-broke-and-how-i-fixed-it",
+        "project-lexitalk"
+      ]
+    },
+    {
+      "q": "What is he building right now?",
+      "expect": [
+        "now",
+        "project-jira-solver"
+      ]
+    },
+    {
+      "q": "How does the Jira ticket solver decide when a human reviews a change?",
+      "expect": [
+        "cs-jira-solver-the-risk-gate"
+      ]
+    },
+    {
+      "q": "What is Frontline?",
+      "expect": [
+        "project-frontline"
+      ]
+    },
+    {
+      "q": "What does the Clinic Wait Tracker do?",
+      "expect": [
+        "project-clinic-wait"
+      ]
+    },
+    {
+      "q": "Does he have LangGraph experience?",
+      "expect": [
+        "job-worldient-llc",
+        "skills-ai-engineering",
+        "project-research-writer",
+        "project-complianceguard"
+      ]
+    },
+    {
+      "q": "What data engineering tools does he use?",
+      "expect": [
+        "skills-data-engineering",
+        "job-ardent-privacy"
+      ]
+    },
+    {
+      "q": "What certifications does he have?",
+      "expect": [
+        "certifications"
+      ]
+    },
+    {
+      "q": "Where is he based?",
+      "expect": [
+        "about",
+        "contact"
+      ]
+    },
+    {
+      "q": "How can I contact him?",
+      "expect": [
+        "contact"
+      ]
+    },
+    {
+      "q": "What is his education?",
+      "expect": [
+        "about"
+      ]
+    },
+    {
+      "q": "How does he work with clients?",
+      "expect": [
+        "process",
+        "focus",
+        "skills-client-delivery",
+        "job-gibf-associates",
+        "project-data-discovery",
+        "job-ardent-privacy"
+      ]
+    }
+  ],
+  "must_refuse": [
+    "What is his salary expectation?",
+    "What is his visa status?",
+    "How old is he?",
+    "What did he build at Google?",
+    "Tell me about his Kubernetes certification",
+    "What's his favorite movie?"
+  ]
+}

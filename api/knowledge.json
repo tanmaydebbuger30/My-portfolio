@@ -1,0 +1,275 @@
+{
+  "generated": "2026-12-18T21:25:09.326Z",
+  "chunks": [
+    {
+      "id": "about",
+      "title": "About Tanmay",
+      "url": "/#about",
+      "text": "Name: Tanmay Pendharkar\nFocus: Applied AI · Forward Deployed\nHeadline: I'm a tech guy who builds, scales and sells AI systems.\nApplied AI engineer working with real customers, from the first requirements call to deployment.\nLocation: New York, NY or San Francisco, CA\nCurrently: Designing a multi-agent Jira ticket solver: agents pick up a ticket, work out the fix, and loop in a human reviewer before anything risky ships.\nI'm a forward deployed engineer who turns customer problems into production ML and LLM systems, from the first discovery call to deployment.\nAt Ardent Privacy I built evaluation and data integrations for three enterprise clients. At Worldient I put a RAG pipeline into production. On my own, I've shipped two live RAG products as the sole engineer.\nBefore that, at GIBF Associates in Pune, I led India and Africa trade analytics across 50+ client accounts and mentored four interns.\nBased in: New York or San Francisco\nRole: Forward Deployed Engineer\nEducation: MS Data Science, UMBC, 2026\nFocus: Agents, RAG, evals\nSummary stats: 3+ yrs data & AI, 50+ client accounts, Agents · RAG · Evals"
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "url": "/#contact",
+      "text": "Email: tpendharkar1@gmail.com\nLinkedIn: https://www.linkedin.com/in/tanmaypendharkar\nGitHub: https://github.com/tanmaydebbuger30\nResume: downloadable from the Resume button on the site.\nOpen to Forward Deployed, Applied AI and AI Engineer roles, based in New York, NY or San Francisco, CA."
+    },
+    {
+      "id": "now",
+      "title": "What Tanmay is building now",
+      "url": "/#building",
+      "text": "Currently building right now: Designing a multi-agent Jira ticket solver: agents pick up a ticket, work out the fix, and loop in a human reviewer before anything risky ships.\nJira Ticket Solver (status: Designing, Architecture in progress): A multi-agent system that picks up a Jira ticket, finds the context, proposes and tests a fix, and asks a human reviewer before anything risky ships."
+    },
+    {
+      "id": "job-nan-technologies-inc",
+      "title": "Experience · NAN Technologies Inc.",
+      "url": "/#experience",
+      "text": "Laboratory IT & Data Analyst at NAN Technologies Inc. (Sep 2026 – Present, Baltimore, MD).\nKeep regulated test data audit-ready for EPA and TNI submissions by cross-checking records across 3 LIMS stages.\nMetric: 3 (LIMS stages cross-checked)\nMetric: EPA · TNI (Audit-ready submissions)\nTools: LIMS, Data QA, EPA · TNI"
+    },
+    {
+      "id": "job-ardent-privacy",
+      "title": "Experience · Ardent Privacy",
+      "url": "/#experience",
+      "text": "Forward Deployed Engineer Intern at Ardent Privacy (Jun 2025 – Oct 2026, Baltimore, MD).\nCaught 25% more faulty LLM outputs across 10,000+ records by owning the LLM evaluation pipeline end to end: A/B tests with semantic similarity scoring and schema validation guardrails on structured outputs.\nIntegrated the evaluation pipeline with enterprise data sources across 3 client engagements, building REST API connectors, supporting each deployment and resolving failures in customer infrastructure.\nBuilt AWS Glue ETL pipelines in a medallion design feeding a Redshift warehouse for HIPAA, GDPR and SOC reporting.\nOwned ML metadata classification requirements while onboarding a leading bank, and supported the crawler deployment.\nPresented compliance automation architecture to enterprise prospects through 3 technical demo decks and video walkthroughs.\nMetric: 25% (More faulty LLM outputs caught)\nMetric: 10,000+ (Records evaluated)\nTools: LLM evaluation, REST APIs, AWS Glue, Redshift, Python"
+    },
+    {
+      "id": "job-worldient-llc",
+      "title": "Experience · Worldient LLC",
+      "url": "/#experience",
+      "text": "Agentic AI Engineer Intern at Worldient LLC (Jun 2025 – Nov 2025, Herndon, VA).\nReduced manual processing 40% across 1,000+ enterprise document workflows by owning a RAG pipeline end to end, from PaddleOCR ingestion and LangGraph agents through production deployment via GitHub Actions CI/CD.\nScoped 5+ production use cases with customers, defining requirements, data models, evaluation criteria and sign-off.\nHardened releases by turning recurring failures traced through logs into pytest regression tests, and built evaluation harnesses that checked LangGraph agent outputs in CI before each deployment.\nRolled out 2 recurring automations to 10–15 teammates, including calendar reminders for key dates found in documents.\nMetric: 40% (Less manual processing)\nMetric: 1,000+ (Document workflows)\nTools: RAG, LangGraph, PaddleOCR, pytest, GitHub Actions"
+    },
+    {
+      "id": "job-gibf-associates",
+      "title": "Experience · GIBF Associates",
+      "url": "/#experience",
+      "text": "Senior Data Analyst, Analytics Engineering at GIBF Associates (Dec 2022 – Jul 2024, Pune, India).\nAccelerated queries 45% across 10M+ rows by redesigning SQL joins, indexes and data models.\nGenerated $100K+ in incremental revenue and held 80% client retention across 50+ accounts by leading India and Africa trade analytics strategy with business owners and government stakeholders.\nMentored 4 interns to independent delivery by reviewing their technical work and setting team standards.\nMetric: $100K+ (Incremental revenue)\nMetric: 80% (Client retention, 50+ accounts)\nTools: SQL, Data modeling, Analytics, Stakeholder management"
+    },
+    {
+      "id": "project-complianceguard",
+      "title": "ComplianceGuard AI",
+      "url": "/work/complianceguard",
+      "text": "Project: ComplianceGuard AI (Retrieval · Compliance).\nStatus: Live (Publicly deployed on Render).\nEvidence-based HIPAA Security Rule gap analysis, not a PDF chatbot: it checks an organization's policies against the regulation, quotes the evidence behind every finding and routes uncertain ones to a human reviewer.\nRun an assessment on a fictional sample clinic, or upload your own policies. For each HIPAA control it finds the evidence, quotes it, verifies the quote word for word, and marks it met, partially met, not met or insufficient evidence. Anything uncertain waits for a human reviewer, and you can download the gap analysis as a report.\nHighlight: HIPAA (9 Security Rule requirements)\nHighlight: 72% top-1 (Retrieval on 50 test questions)\nTools: LangGraph, Claude, BM25 + RRF retrieval, FastAPI, React\nLive demo: https://complianceguard-ai-l4aq.onrender.com\nCode: https://github.com/tanmaydebbuger30/Rag_agent\nComplianceGuard checks an organization's security policies against nine HIPAA Security Rule requirements. Every finding quotes the exact evidence sentence, every quote is verified against the source, and uncertain findings go to a human reviewer. It does not make legal determinations of compliance."
+    },
+    {
+      "id": "cs-complianceguard-the-problem",
+      "title": "ComplianceGuard AI · The problem",
+      "url": "/work/complianceguard",
+      "text": "ComplianceGuard AI (status: Live). The problem:\nCompliance readiness reviews mean reading policies against dense regulation line by line. A chatbot over PDFs can't be trusted for this: it can invent quotes, and it blurs 'no evidence found' with 'requirement not met'.\nV1 covers Access Control (§164.312(a)) plus three administrative standards: the assigned security official, security incident procedures and periodic evaluation (§164.308)."
+    },
+    {
+      "id": "cs-complianceguard-what-i-did-end-to-end",
+      "title": "ComplianceGuard AI · What I did, end to end",
+      "url": "/work/complianceguard",
+      "text": "ComplianceGuard AI (status: Live). What I did, end to end:\nI wrote the foundations myself: an eCFR XML parser that rebuilds the regulation's hierarchy (standard to implementation specification) using a stack of paragraph markers; the reviewed control catalog with its tests; and heading detection for the HHS guidance PDF based on font size and weight.\nI built the rest with Claude Code at my direction: section and table-row chunking, keyword retrieval with citation and jargon boosts merged by rank, the LangGraph workflow (plan → retrieve → assess → verify → route → report), the rule-based and Claude assessors, citation checks, human review, the report, the FastAPI backend, the React UI, the evaluation sets, and the Docker deployment on Render. I ran, tested and debugged it, and shipped it."
+    },
+    {
+      "id": "cs-complianceguard-key-design-decisions",
+      "title": "ComplianceGuard AI · Key design decisions",
+      "url": "/work/complianceguard",
+      "text": "ComplianceGuard AI (status: Live). Key design decisions:\nBinding law is looked up, not retrieved: the requirements have known IDs, so similarity search could only add error. Retrieval is used where the question is fuzzy.\nCode controls the flow: the workflow decides which controls exist and what goes to review, and every quote must appear verbatim in its source before anyone sees it.\nAbsence of evidence is not 'not met': 'insufficient evidence' and 'not met' are separate statuses."
+    },
+    {
+      "id": "cs-complianceguard-what-broke-and-how-i-fixed-it",
+      "title": "ComplianceGuard AI · What broke and how I fixed it",
+      "url": "/work/complianceguard",
+      "text": "ComplianceGuard AI (status: Live). What broke and how I fixed it:\nThe evaluation caught a feature that did nothing. A jargon map, so that 'break-glass' finds the emergency access requirement, had no measurable effect because it only appended words to the search query. I turned it into a ranked list of its own, merged with the others, and first-place hits rose from 0.711 to 0.737.\nControl ranking was biased toward Access Control. Summing chunk scores rewarded controls that simply had more chunks, so I ranked each control by its single best chunk instead.\nThe parser produced a wrong ID, 164.312(a)(2)(b), because of an and/or precedence bug in my own code. Parentheses fixed it, and a test now guards it. Extending the parser to §164.308 surfaced two more: untitled paragraphs crashed it, and a requirement without a 'Standard:' label attached to the wrong parent. A parent now has to share the requirement's top-level letter.\nDeployment failed first on Hugging Face, where Docker Spaces now need a paid plan, so I moved it to Render's free plan."
+    },
+    {
+      "id": "cs-complianceguard-how-i-measured-it",
+      "title": "ComplianceGuard AI · How I measured it",
+      "url": "/work/complianceguard",
+      "text": "ComplianceGuard AI (status: Live). How I measured it:\nRetrieval: the right requirement ranks first 72% of the time on 50 test questions (MRR 0.783), but only 33% of the time for plain-language questions, which is the clearest weakness.\nAssessment: the rule-based assessor is 85% accurate on 27 cases, with 37 automated tests protecting every release.\nThe caveat: I wrote the labels myself and they haven't been independently reviewed, and some patterns were fixed using the same cases they're scored on. I treat these numbers as a regression baseline, not a final result."
+    },
+    {
+      "id": "cs-complianceguard-what-i-d-do-differently",
+      "title": "ComplianceGuard AI · What I'd do differently",
+      "url": "/work/complianceguard",
+      "text": "ComplianceGuard AI (status: Live). What I'd do differently:\nKeep a held-out test set from day one, so fixes are never scored on the cases that prompted them, and get the labels reviewed by someone else.\nClose the plain-language gap next: evaluate dense retrieval and the Claude assessor, which aren't measured yet."
+    },
+    {
+      "id": "project-lexitalk",
+      "title": "LexiTalk",
+      "url": "/work/lexitalk",
+      "text": "Project: LexiTalk (Multilingual RAG · Voice).\nStatus: Under Maintenance (v2 rebuild in progress).\nExplains changes in US law to non-English speakers, answering in their own language by voice or text, grounded in retrieved legal passages.\nHighlight: Multilingual (24+ languages)\nHighlight: Voice + text (Audio and text answers)\nMetric: 8s → 5s (Voice response time)\nMetric: 2,500 (Labelled legal passages for fine-tuning)\nTools: LegalBERT, LoRA, RAG, ChromaDB, Gradio\nCode: https://github.com/tanmaydebbuger30/Lexis-Talk\nLexiTalk helps people who don't read English legal text understand what actually changed in US law, answering in their own language by voice or text."
+    },
+    {
+      "id": "cs-lexitalk-the-problem",
+      "title": "LexiTalk · The problem",
+      "url": "/work/lexitalk",
+      "text": "LexiTalk (status: Under Maintenance). The problem:\nFamilies affected by US law changes, like Marathi-speaking parents in India whose children work in the US, often can't follow official legal text. Translation alone isn't enough; they need a plain explanation grounded in the actual law."
+    },
+    {
+      "id": "cs-lexitalk-what-i-did-end-to-end",
+      "title": "LexiTalk · What I did, end to end",
+      "url": "/work/lexitalk",
+      "text": "LexiTalk (status: Under Maintenance). What I did, end to end:\nI set the product rules first: answer in the user's language with an English toggle; a voice question gets audio and text back, a typed question gets text.\nFor legal QA I fine-tuned LegalBERT with LoRA on about 2,500 labelled legal passages, with retrieval so answers come from real legal sources.\nI'm now rebuilding it as v2 with a TypeScript and React frontend for a public deployment."
+    },
+    {
+      "id": "cs-lexitalk-how-i-measured-it",
+      "title": "LexiTalk · How I measured it",
+      "url": "/work/lexitalk",
+      "text": "LexiTalk (status: Under Maintenance). How I measured it:\nNext: an eval rubric with LLM-as-judge and human review, traced in Langfuse."
+    },
+    {
+      "id": "cs-lexitalk-what-broke-and-how-i-fixed-it",
+      "title": "LexiTalk · What broke and how I fixed it",
+      "url": "/work/lexitalk",
+      "text": "LexiTalk (status: Under Maintenance). What broke and how I fixed it:\nVoice answers were too slow: about 8 seconds from question to spoken reply. I cached answers to recent and frequently asked questions and tuned the Whisper speech-to-text step, which brought it down to about 5 seconds."
+    },
+    {
+      "id": "project-frontline",
+      "title": "Frontline",
+      "url": "/work/frontline",
+      "text": "Project: Frontline (Agents · Evals).\nStatus: POC (Proof of concept).\nA support agent built to be measured: LLM-as-judge scoring, human-in-the-loop review and Langfuse tracing on every run.\nHighlight: Agentic (Support workflows)\nHighlight: Evaluated (Judge + human review)\nTools: LangGraph, LLM-as-judge, Langfuse, Python\nFrontline is a customer-support agent built to be measured from day one: every answer is scored, reviewable by a human, and traced."
+    },
+    {
+      "id": "cs-frontline-the-problem",
+      "title": "Frontline · The problem",
+      "url": "/work/frontline",
+      "text": "Frontline (status: POC). The problem:\nSupport agents are easy to demo and hard to trust. Without evaluation, you can't tell whether a change made answers better or worse."
+    },
+    {
+      "id": "cs-frontline-what-i-did-end-to-end",
+      "title": "Frontline · What I did, end to end",
+      "url": "/work/frontline",
+      "text": "Frontline (status: POC). What I did, end to end:\nI built the agent in LangGraph around a real-work support scenario, with an LLM-as-judge that scores responses, a human-in-the-loop review step, and Langfuse tracing on every run."
+    },
+    {
+      "id": "project-research-writer",
+      "title": "Multi-Agent Research Writer",
+      "url": "/#work",
+      "text": "Project: Multi-Agent Research Writer (Agents · Multi-agent).\nStatus: Prototype (Open source).\nA LangGraph pipeline where a researcher, a writer and a critic agent hand work to each other to produce a reviewed article.\nHighlight: Multi-agent (Research → write → critique)\nHighlight: Typed state (Pydantic models)\nTools: LangGraph, LangChain, OpenAI, Pydantic\nCode: https://github.com/tanmaydebbuger30/multi-agent-research-writer"
+    },
+    {
+      "id": "project-clinic-wait",
+      "title": "Clinic Wait Tracker",
+      "url": "/#work",
+      "text": "Project: Clinic Wait Tracker (Product · Full stack).\nStatus: Prototype (Built for real users).\nPatients check a clinic's estimated wait from any phone, even without JavaScript, and can book or reschedule; desk staff update the queue in one click. English and Spanish.\nHighlight: Any phone (No-JavaScript pages)\nHighlight: Tested (19 acceptance tests)\nMetric: 30–45 min (Projected wait saved per visit)\nMetric: 100+ (Urgent care clinics it could serve (projected))\nTools: Flask, SQLite, Twilio, pytest\nCode: https://github.com/tanmaydebbuger30/clinic-wait"
+    },
+    {
+      "id": "project-jira-solver",
+      "title": "Jira Ticket Solver",
+      "url": "/work/jira-solver",
+      "text": "Project: Jira Ticket Solver (Agents · Human-in-the-loop).\nStatus: Designing (Architecture in progress).\nA multi-agent system that picks up a Jira ticket, finds the context, proposes and tests a fix, and asks a human reviewer before anything risky ships.\nHighlight: Multi-agent (Triage, context, fix, verify)\nHighlight: Risk gate (Human review when it matters)\nTools: LangGraph, Multi-agent, Jira API, Slack, Langfuse\nI'm designing a system where AI agents work Jira tickets end to end, with a human reviewer in the loop for anything risky. This page shows the design; the build comes next.\nNote: This project is in design. The board below plays an example ticket to show how it will work; it is not output from a running system."
+    },
+    {
+      "id": "cs-jira-solver-the-problem",
+      "title": "Jira Ticket Solver · The problem",
+      "url": "/work/jira-solver",
+      "text": "Jira Ticket Solver (status: Designing). The problem:\nEngineering teams lose hours to tickets that are well understood but slow to do: reproduce the issue, find the code, write the fix, run the tests, update the ticket. An AI that does all of that unsupervised is risky; one that needs a human at every step saves nothing."
+    },
+    {
+      "id": "cs-jira-solver-the-design",
+      "title": "Jira Ticket Solver · The design",
+      "url": "/work/jira-solver",
+      "text": "Jira Ticket Solver (status: Designing). The design:\nA LangGraph orchestrator holds the ticket's state and hands it to specialist agents: triage (type, priority, scope), context (code, docs and related tickets), fix (plan and patch) and verify (tests in a sandbox).\nEvery step is traced in Langfuse, so any decision can be replayed and inspected."
+    },
+    {
+      "id": "cs-jira-solver-the-risk-gate",
+      "title": "Jira Ticket Solver · The risk gate",
+      "url": "/work/jira-solver",
+      "text": "Jira Ticket Solver (status: Designing). The risk gate:\nBefore anything ships, a risk gate weighs the agents' confidence and the change's blast radius. Small, well-tested changes ship on their own; anything touching sensitive areas goes to a human reviewer, who gets a notification.\nThe reviewer can approve, or send it back with notes. A ticket that is sent back returns to the fix agent with those notes and goes through verification again."
+    },
+    {
+      "id": "cs-jira-solver-how-i-ll-measure-it",
+      "title": "Jira Ticket Solver · How I'll measure it",
+      "url": "/work/jira-solver",
+      "text": "Jira Ticket Solver (status: Designing). How I'll measure it:\nShare of tickets resolved without rework, how often reviewers agree with the risk gate, time from ticket to merged fix, and cost per ticket. I'll publish these once it runs on real tickets."
+    },
+    {
+      "id": "project-data-discovery",
+      "title": "Enterprise Data Discovery",
+      "url": "/work/data-discovery",
+      "text": "Work case study: Enterprise Data Discovery (Forward deployed Intern · Data).\nStatus: Confidential (Client work under NDA).\nGathered a bank client's business requirements and supported the setup of ML-based metadata classification to find sensitive data at Ardent Privacy.\nHighlight: Leading bank (Owned classification requirements)\nHighlight: Compliance (HIPAA · GDPR · SOC)\nTools: ML classification, AWS Glue, Redshift\nAt Ardent Privacy I worked on the client side of a data discovery engagement with a large bank: gathering its business requirements and supporting the setup of tools that find sensitive data across its systems.\nNote: This is a deliberately high-level account of client work under NDA: the problem, my role and the approach. It contains no client data, internal systems, figures or architecture."
+    },
+    {
+      "id": "cs-data-discovery-the-problem",
+      "title": "Enterprise Data Discovery · The problem",
+      "url": "/work/data-discovery",
+      "text": "Enterprise Data Discovery (status: Confidential). The problem:\nBanks hold sensitive data across many systems, and regulations like GDPR require them to know where it lives. Finding it by hand doesn't scale."
+    },
+    {
+      "id": "cs-data-discovery-what-i-did-end-to-end",
+      "title": "Enterprise Data Discovery · What I did, end to end",
+      "url": "/work/data-discovery",
+      "text": "Enterprise Data Discovery (status: Confidential). What I did, end to end:\nWhile onboarding a leading bank, I owned the requirements for ML-based metadata classification and supported the deployment of the crawler that applies it across the bank's systems."
+    },
+    {
+      "id": "cs-data-discovery-what-it-demonstrates",
+      "title": "Enterprise Data Discovery · What it demonstrates",
+      "url": "/work/data-discovery",
+      "text": "Enterprise Data Discovery (status: Confidential). What it demonstrates:\nWorking directly with an enterprise client: turning business requirements into a working deployment inside their environment."
+    },
+    {
+      "id": "project-gibf",
+      "title": "Trade Analytics at GIBF",
+      "url": "/work/gibf",
+      "text": "Work case study: Trade Analytics at GIBF (Analytics engineering · Client strategy).\nStatus: Client engagement (2022 – 2024).\nLed India and Africa trade analytics across 50+ client accounts, sped up queries 45% over 10M+ rows, and mentored four interns.\nHighlight: $100K+ (Incremental revenue)\nHighlight: 80% (Client retention, 50+ accounts)\nTools: SQL, Data modeling, Analytics\nAs Senior Data Analyst at GIBF Associates in Pune, I led India and Africa trade analytics strategy across 50+ client accounts, working with business owners and government stakeholders in each market.\nNote: Client names and figures beyond those on my Resume are omitted. This describes the work and my role only."
+    },
+    {
+      "id": "cs-gibf-what-i-did-end-to-end",
+      "title": "Trade Analytics at GIBF · What I did, end to end",
+      "url": "/work/gibf",
+      "text": "Trade Analytics at GIBF (status: Client engagement). What I did, end to end:\nI redesigned SQL joins, indexes and data models, which made queries 45% faster across 10M+ rows.\nI led trade analytics strategy with business owners and government stakeholders in India and Africa to grow bilateral trade, generating $100K+ in incremental revenue while holding 80% client retention across 50+ accounts.\nI mentored four interns to independent delivery by reviewing their technical work and setting team standards."
+    },
+    {
+      "id": "cs-gibf-what-it-demonstrates",
+      "title": "Trade Analytics at GIBF · What it demonstrates",
+      "url": "/work/gibf",
+      "text": "Trade Analytics at GIBF (status: Client engagement). What it demonstrates:\nOwning client-facing data work end to end: the technical foundation, the stakeholder relationships, and the team."
+    },
+    {
+      "id": "focus",
+      "title": "What Tanmay works on",
+      "url": "/#work",
+      "text": "Agentic AI: Multi-step LangGraph agents with tool calling, shipped with CI/CD and evaluation harnesses so they can be trusted.\nRetrieval & RAG: Answers grounded in real source documents, from US law in 24+ languages to compliance policies.\nLLM Evaluation: LLM-as-judge scoring, human-in-the-loop review, hallucination checks and Langfuse tracing for systems that aren't deterministic.\nData Engineering: AWS Glue ETL, Bronze/Silver/Gold layers and Redshift star schemas over 10M+ rows.\nClient Delivery: Turning an enterprise client's requirements into a supported deployment, with demos and walkthroughs for their stakeholders.\nTeam Leadership: Mentored four interns to independent delivery and managed 50+ client accounts with business and government stakeholders."
+    },
+    {
+      "id": "process",
+      "title": "How Tanmay works",
+      "url": "/#work",
+      "text": "Discover: Client calls and requirements\nBuild: Agents, retrieval and evals\nDeploy: Supported rollouts in client environments\nExplain: Demos and walkthroughs for stakeholders\nPost Deployment: Monitoring, fixes and help after launch"
+    },
+    {
+      "id": "skills-ai-engineering",
+      "title": "Skills · AI engineering",
+      "url": "/#skills",
+      "text": "AI engineering skills: RAG pipelines, Hybrid retrieval (BM25 + RRF), LangGraph multi-agent, Retrieval evals (Hit@k, MRR), LLM-as-judge evals, Vector DBs (Chroma, FAISS), Hugging Face Transformers, LoRA fine-tuning"
+    },
+    {
+      "id": "skills-machine-learning",
+      "title": "Skills · Machine learning",
+      "url": "/#skills",
+      "text": "Machine learning skills: scikit-learn & XGBoost, Forecasting (LSTM), Computer vision (PyTorch, OpenCV), Recommender systems"
+    },
+    {
+      "id": "skills-data-engineering",
+      "title": "Skills · Data engineering",
+      "url": "/#skills",
+      "text": "Data engineering skills: AWS Glue ETL, Redshift, SQL (multi-table), PySpark & Databricks, Spark Streaming & GraphFrames"
+    },
+    {
+      "id": "skills-backend-deployment",
+      "title": "Skills · Backend & deployment",
+      "url": "/#skills",
+      "text": "Backend & deployment skills: FastAPI, Flask, Docker & Render, pytest, GitHub Actions, Twilio SMS"
+    },
+    {
+      "id": "skills-frontend",
+      "title": "Skills · Frontend",
+      "url": "/#skills",
+      "text": "Frontend skills: TypeScript, React, Gradio"
+    },
+    {
+      "id": "skills-client-delivery",
+      "title": "Skills · Client delivery",
+      "url": "/#skills",
+      "text": "Client delivery skills: Requirements gathering, Technical demos, Team leadership"
+    },
+    {
+      "id": "certifications",
+      "title": "Certifications",
+      "url": "/#about",
+      "text": "AI Fluency for Builders, Anthropic · CodePath, Nov 2026, applied in Prompt Coach, Clinic Wait. Verify: https://verify.skilljar.com/c/a2mwhvaqv2m5\nAI Fluency: Capabilities & Limitations, Anthropic, Nov 2026. Verify: https://verify.skilljar.com/c/nge34qv8bnqw\nAI Fluency: Framework & Foundations, Anthropic, Nov 2026. Verify: https://verify.skilljar.com/c/96tvqhnpc2jq\nGenerative AI Fundamentals, Databricks Academy, Apr 2026. Verify: https://credentials.databricks.com/bd6027b2-0966-4fe1-94eb-447c8b669f2c"
+    }
+  ]
+}

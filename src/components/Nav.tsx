@@ -39,6 +39,13 @@ export default function Nav() {
           <a href={profile.resumeUrl} className="nav__resume" download="Tanmay_Pendharkar_Resume.pdf">
             Resume ↓
           </a>
+
+          {/* Booking link: appears once bookingUrl is set in content.ts */}
+          {profile.bookingUrl.startsWith("http") && (
+            <a href={profile.bookingUrl} className="nav__talk" target="_blank" rel="noreferrer">
+              Let's talk
+            </a>
+          )}
         </nav>
       </div>
     </header>

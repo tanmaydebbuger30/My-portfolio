@@ -114,3 +114,18 @@ a.hero__now:hover {
 .hero__now-arrow {
   color: var(--accent);
 }
+
+/* "Ask my AI assistant": an outline button with a coral spark */
+.hero__ask {
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--pop) 60%, var(--rule));
+}
+
+.hero__ask::before {
+  content: "✦ ";
+  color: var(--pop);
+}
